@@ -320,18 +320,18 @@
 <section class="sec wrap" id="join">
   <h2>Запись на игру</h2>
   <p class="lead">Оставьте заявку — перезвоним и подтвердим место. Или позвоните сразу: <a href="tel:+79154978242" style="color:var(--accent)">+7 (915) 497-82-42</a></p>
-  <form class="form" onsubmit="event.preventDefault();alert('Заявка принята! Мы свяжемся с вами. (Демо-форма: подключите сервис приёма заявок)');this.reset();">
-    <input type="text" placeholder="Ваше имя" required>
-    <input type="tel" placeholder="Телефон" required>
-    <select>
-      <option>Плановая игра</option>
-      <option>День рождения</option>
-      <option>Корпоратив</option>
-      <option>Выездная игра</option>
+  <form class="form" id="tg-form">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон" required>
+    <select name="format">
+      <option value="Плановая игра">Плановая игра</option>
+      <option value="День рождения">День рождения</option>
+      <option value="Корпоратив">Корпоратив</option>
+      <option value="Выездная игра">Выездная игра</option>
     </select>
-    <input type="number" min="1" placeholder="Человек в группе">
-    <textarea placeholder="Комментарий: дата, возраст игроков, вопросы"></textarea>
-    <button class="btn primary full" type="submit">Отправить заявку</button>
+    <input type="number" name="players" min="1" placeholder="Человек в группе">
+    <textarea name="comment" placeholder="Комментарий: дата, возраст игроков, вопросы"></textarea>
+    <button class="btn primary full" type="submit" id="submit-btn">Отправить заявку</button>
   </form>
 </section>
 
@@ -349,8 +349,60 @@
 </footer>
 
 <script>
-document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
-document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
+document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a => a.onclick = () => document.getElementById('menu').classList.remove('open'));
+
+// Настройки вашего Telegram-бота
+const TG_BOT_TOKEN = '8891622885:AAE_GQUfwboSwuysZ0I82QPCth2DrdHf3jE';
+const TG_CHAT_ID = '-5544851096';
+
+document.getElementById('tg-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const btn = document.getElementById('submit-btn');
+  const oldText = btn.textContent;
+  btn.textContent = 'Отправка...';
+  btn.disabled = true;
+
+  const fd = new FormData(this);
+  const text = [
+    '🎯 <b>Новая заявка с сайта «Патриот»</b>',
+    '',
+    `👤 <b>Имя:</b> ${fd.get('name')}`,
+    `📞 <b>Телефон:</b> ${fd.get('phone')}`,
+    `🎮 <b>Формат:</b> ${fd.get('format')}`,
+    `👥 <b>Игроков:</b> ${fd.get('players') || 'не указано'}`,
+    `💬 <b>Комментарий:</b> ${fd.get('comment') || 'нет'}`
+  ].join('\n');
+
+  try {
+    const apiUrl = 'https://telegram.org' + TG_BOT_TOKEN + '/sendMessage';
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TG_CHAT_ID,
+        text: text,
+        parse_mode: 'HTML'
+      })
+    });
+
+    if (res.ok) {
+      alert('✅ Заявка отправлена! Мы скоро свяжемся с вами.');
+      this.reset();
+    } else {
+      alert('❌ Ошибка отправки. Проверьте токен бота и Chat ID.');
+    }
+  } catch (error) {
+    alert('❌ Нет соединения. Позвоните нам: +7 (915) 497-82-42');
+  } finally {
+    btn.textContent = oldText;
+    btn.disabled = false;
+  }
+});
 </script>
+</body>
+</html>
+
 </body>
 </html>
