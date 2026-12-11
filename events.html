@@ -126,6 +126,30 @@
   .logo { font-size: 14px; }
   .phone-btn { font-size: 11px; padding: 6px 8px; }
 }
+    /* Блок с двумя кнопками в карточке события */
+  .event-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn.ghost:hover { background: rgba(163, 201, 58, 0.12); }
+
+  /* Стили для прошедших событий */
+  .event-card.past { opacity: 0.72; border-left-color: var(--muted); }
+  .btn.disabled {
+    background: var(--panel2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* Адаптация двух кнопок для телефонов */
+  @media(max-width: 600px) {
+    .event-actions { flex-direction: column; width: 100%; }
+    .event-actions .btn { width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
