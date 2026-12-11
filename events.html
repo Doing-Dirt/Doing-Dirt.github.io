@@ -169,7 +169,7 @@
   </div>
 </footer>
 
-<script src="events-data.js"></script>
+<script>   document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>'); </script>
 <script>
 document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
 
