@@ -336,7 +336,7 @@ document.addEventListener('click', (e) => {
 });
 
 // Отправка заявки через копирование и переход в бота
-document.getElementById('tg-form').addEventListener('submit', async function(e) {
+document.getElementById('tg-form').addEventListener('submit', function(e) {
   e.preventDefault();
 
   const fd = new FormData(this);
@@ -347,25 +347,29 @@ document.getElementById('tg-form').addEventListener('submit', async function(e) 
     '• Формат: ' + fd.get('format'),
     '• Игроков: ' + (fd.get('players') || 'не указано'),
     '• Комментарий: ' + (fd.get('comment') || 'нет')
-  ].join('
-');
+  ].join('\n');
 
+  // Копируем текст в буфер обмена (синхронно, чтобы браузер не блокировал переход в Telegram)
+  const temp = document.createElement('textarea');
+  temp.value = applicationText;
+  temp.style.position = 'fixed';
+  temp.style.opacity = '0';
+  document.body.appendChild(temp);
+  temp.focus();
+  temp.select();
   try {
-    await navigator.clipboard.writeText(applicationText);
-  } catch (err) {
-    const temp = document.createElement('textarea');
-    temp.value = applicationText;
-    document.body.appendChild(temp);
-    temp.select();
     document.execCommand('copy');
-    document.body.removeChild(temp);
+  } catch (err) {}
+  document.body.removeChild(temp);
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(applicationText).catch(() => {});
   }
 
   alert('✅ Текст вашей заявки скопирован!\n\nСейчас откроется бот клуба — просто нажмите «Запустить» (если вы впервые), вставьте скопированный текст в сообщение и отправьте.');
 
-  const botUrl = ['https:/', 't.me', TG_BOT_USERNAME].join('/');
-  window.open(botUrl, '_blank');
-  this.reset();
+  const botUrl = 'https://t.me/' + TG_BOT_USERNAME;
+  window.location.href = botUrl;
 });
 </script>
 </body>
