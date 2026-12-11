@@ -215,11 +215,11 @@
     </div>
   </div>
 </footer>
-
 <script>
-document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>');
+  document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
-const TG_BOT_USERNAME = 'Patriot_egk_zayavki_bot'; // Укажите логин вашего бота без @
+const TG_BOT_USERNAME = 'Patriot_egk_zayavki_bot';
 
 document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
 
@@ -228,8 +228,6 @@ if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
   container.innerHTML = CLUB_EVENTS.map((ev, index) => {
     const isClosed = ev.closed === true;
     const vkUrl = ev.vkLink || 'https://vk.ru';
-
-    // Ссылка на бота с передачей номера события (Telegram разрешает в start только латиницу и цифры)
     const tgBotLink = `https://t.me{TG_BOT_USERNAME}?start=event_${index + 1}`;
 
     const vkBtn = `<a class="btn ghost" href="${vkUrl}" target="_blank" rel="noopener">Посмотреть событие</a>`;
