@@ -193,26 +193,50 @@
   </div>
 </footer>
 
-<script>   document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>'); </script>
 <script>
-document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script>
+const TG_USERNAME = 'ВАШ_ЮЗЕРНЕЙМ_В_TG'; // Укажите ваш логин в Telegram без @
+
+document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
 
 const container = document.getElementById('events-container');
 if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
-  container.innerHTML = CLUB_EVENTS.map(ev => `
-    <div class="event-card">
-      <div class="event-meta">
-        <span>📅 ${ev.date}</span>
-        <span>📍 ${ev.location}</span>
+  container.innerHTML = CLUB_EVENTS.map(ev => {
+    const isClosed = ev.closed === true;
+    const vkUrl = ev.vkLink || 'https://vk.ru';
+
+    // Ссылка на запись в Telegram с готовым текстом
+    const messageText = encodeURIComponent(`Здравствуйте! Хочу записаться на игру «${ev.title}» (${ev.date}).`);
+    const tgLink = `https://t.me{TG_USERNAME}?text=${messageText}`;
+
+    // Кнопка 1: Посмотреть событие во ВКонтакте (активна всегда)
+    const vkBtn = `<a class="btn ghost" href="${vkUrl}" target="_blank" rel="noopener">Посмотреть событие</a>`;
+
+    // Кнопка 2: Записаться на событие (активна только для предстоящих)
+    const joinBtn = isClosed
+      ? `<span class="btn disabled">Запись закрыта</span>`
+      : `<a class="btn" href="${tgLink}" target="_blank" rel="noopener">Записаться на событие</a>`;
+
+    return `
+      <div class="event-card ${isClosed ? 'past' : ''}">
+        <div class="event-meta">
+          <span>📅 ${ev.date}</span>
+          <span>📍 ${ev.location}</span>
+        </div>
+        <h3>${ev.title}</h3>
+        <p>${ev.description}</p>
+        <div class="event-footer">
+          <span class="event-price">Взнос: ${ev.price}</span>
+          <div class="event-actions">
+            ${vkBtn}
+            ${joinBtn}
+          </div>
+        </div>
       </div>
-      <h3>${ev.title}</h3>
-      <p>${ev.description}</p>
-      <div class="event-footer">
-        <span class="event-price">Взнос: ${ev.price}</span>
-        <a class="btn" href="${ev.link || 'index.html#join'}" target="_blank" rel="noopener">Записаться на событие</a>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 } else {
   container.innerHTML = '<p style="color:var(--muted)">Пока нет запланированных открытых событий. Следите за обновлениями в группе ВК!</p>';
 }
