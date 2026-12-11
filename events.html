@@ -234,7 +234,7 @@ dataScript.onload = function() {
       const vkUrl = ev.vkLink || 'https://vk.ru';
       
       // Собираем ссылку безопасно, чтобы слэш не терялся
-      const tgBotLink = ['https:/', 't.me/', TG_BOT_USERNAME + '?start=event_' + (index + 1)].join('/');
+      const tgBotLink = ['https:/', 't.me', TG_BOT_USERNAME + '?start=event_' + (index + 1)].join('/');
 
       const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
       const joinBtn = isClosed
