@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полигоны и снаряжение — Гидробольный клуб «Патриот»</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+
+  :root{
+    --bg:#0d0f0a;
+    --panel:#161a12;
+    --panel2:#1e2418;
+    --accent:#a3c93a;
+    --accent-dark:#6e8f24;
+    --text:#e8ebdf;
+    --muted:#9aa287;
+    --line:#2c3322;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    display:flex;flex-direction:column;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;opacity:.14;
+  }
+  main{flex:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  h1,h2,h3{font-family:'Arial Black','Segoe UI',sans-serif;letter-spacing:.02em}
+  h1.page-title{font-size:clamp(28px,5vw,44px);text-transform:uppercase;margin-bottom:10px}
+  h1.page-title::before, h2::before{content:"// ";color:var(--accent)}
+  h2{font-size:30px;margin-bottom:10px;text-transform:uppercase}
+  .sec{padding:56px 0}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:32px;font-size:16px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:10;background:rgba(13,15,10,.92);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  }
+  .logo img{height:42px;width:auto;display:block;object-fit:contain;font-size:12px}
+  nav.links{display:flex;gap:22px}
+  nav.links a{color:var(--text);text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em;transition:color .2s}
+  nav.links a:hover, nav.links a.active{color:var(--accent)}
+  .nav-right{display:flex;gap:10px;align-items:center}
+  .phone-link{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+  .phone-link:hover{color:var(--accent)}
+  .join-btn{background:var(--accent);color:#0d0f0a;font-weight:700;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+  .join-btn:hover{background:#b8d94f}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px}
+
+  /* buttons */
+  .btn{padding:13px 24px;border-radius:8px;font-weight:700;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.04em;cursor:pointer;border:none;display:inline-block;text-align:center;transition:all .2s}
+  .btn.primary{background:var(--accent);color:#0d0f0a}
+  .btn.primary:hover{background:#b8d94f}
+  .btn.ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
+  .btn.ghost:hover{background:rgba(163,201,58,.12)}
+  .btn.disabled{background:var(--panel2);color:var(--muted);border:1px solid var(--line);pointer-events:none;cursor:default}
+
+  /* cards & grids */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;transition:border-color .2s}
+  .card:hover{border-color:rgba(163,201,58,.45)}
+  .card h3{font-size:18px;margin:10px 0 8px;text-transform:uppercase}
+  .card p{color:var(--muted);font-size:15px}
+  .ico{font-size:28px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px;margin-top:40px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  @media(max-width:860px){
+    .phone-link{display:none}
+  }
+  @media(max-width:760px){
+    nav.links{
+      display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);
+      flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px;
+    }
+    nav.links.open{display:flex}
+    .burger{display:block}
+    .sec{padding:44px 0}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 16px}
+    .nav{height:58px;gap:8px}
+    .logo img{height:34px}
+    .join-btn{padding:7px 12px;font-size:12px}
+    .burger{padding:4px 10px;font-size:20px}
+    nav.links{top:58px}
+    h2{font-size:24px}
+    .card{padding:20px}
+  }
+
+  .polygons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .poly-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .poly-card h3{font-size:21px;text-transform:uppercase;color:var(--accent)}
+  .poly-card p{color:var(--muted);font-size:15px}
+  .poly-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .poly-tags span{background:var(--panel2);border:1px solid var(--line);font-size:12px;padding:4px 10px;border-radius:6px;color:var(--text)}
+
+  .shop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:22px;position:relative}
+  .shop.partner{border-color:var(--accent)}
+  .badge{position:absolute;top:18px;right:18px;background:var(--accent);color:#0d0f0a;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+  .shop h3{font-size:20px;text-transform:uppercase;margin-bottom:6px}
+  .shop .desc{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .shop ul{list-style:none}
+  .shop li{margin:6px 0;font-size:15px}
+  .shop li b{color:var(--text)}
+  .shop a{color:var(--accent);text-decoration:none}
+  .shop a:hover{text-decoration:underline}
+
+  @media(max-width:600px){
+    .poly-card,.shop{padding:20px}
+    .badge{position:static;display:inline-block;margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img src="logo.png" alt="Гидробольный клуб Патриот">
+    </a>
+    <nav class="links" id="menu">
+      <a href="index.html">Главная</a>
+      <a href="events.html">События</a>
+      <a href="prices.html">Цены и правила</a>
+      <a href="club.html" class="active">Полигоны и магазины</a>
+    </nav>
+    <div class="nav-right">
+      <a class="phone-link" href="tel:+79154978242">+7 (915) 497-82-42</a>
+      <a class="join-btn" href="index.html#join">Записаться</a>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec wrap">
+  <h1 class="page-title">Наши полигоны</h1>
+  <p class="lead">Проводим игры на подготовленных площадках в Московской области. Точные координаты и точка сбора отправляются участникам после записи.</p>
+  
+  <div class="polygons">
+    <div class="poly-card">
+      <div>
+        <h3>Полигон «Егорьевск»</h3>
+        <p style="margin:10px 0">Основная домашняя площадка клуба. Лесная и тактическая зоны с естественным рельефом, искусственными укрытиями и позициями для динамичных раундов.</p>
+        <div class="poly-tags">
+          <span>Плановые игры</span>
+          <span>Дни рождения</span>
+          <span>Лес и укрытия</span>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <a class="btn primary" href="index.html#join">Записаться на полигон</a>
+      </div>
+    </div>
+
+    <div class="poly-card">
+      <div>
+        <h3>Полигон «Патриот» (Домодедово)</h3>
+        <p style="margin:10px 0">Крупный полигон для масштабных сценарных битв (BATTLEFIELD, Штурм Колизея): развитая сеть окопов, траншей, укреплений и больших игровых секторов.</p>
+        <div class="poly-tags">
+          <span>Большие игры</span>
+          <span>Окопы и траншеи</span>
+          <span>Сценарные бои</span>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <a class="btn ghost" href="events.html">Смотреть ближайшие битвы</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Снаряжение и партнёры</h2>
+  <p class="lead">Если вы хотите приобрести собственный привод, аккумуляторы, защитную экипировку или расходники — рекомендуем проверенные магазины наших партнёров.</p>
+
+  <div class="shop partner">
+    <span class="badge">Партнёр клуба</span>
+    <h3>Black Guns</h3>
+    <p class="desc">Магазин орбибольного оружия и снаряжения — один из первых в России, кто всерьёз занялся развитием гидробола. Партнёр и соорганизатор игр клуба «Патриот». Каждый привод перед отправкой отстреливают, включают и проверяют. Есть мастерская по тюнингу и ремонту, клуб и собственные мероприятия.</p>
+    <ul>
+      <li><b>Сайт:</b> <a href="https://blackguns.tb.ru" target="_blank" rel="noopener">blackguns.tb.ru</a> — привод, аксессуары, расходники; доставка по России</li>
+      <li><b>Шоурум:</b> Москва, Варшавское шоссе, 138, 3 этаж (м. Пражская) — ежедневно 09:00–21:00</li>
+      <li><b>Телефон:</b> <a href="tel:+79254155212">+7 (925) 415-52-12</a></li>
+      <li><b>VK:</b> <a href="https://vk.ru/blackgunsorbibol" target="_blank" rel="noopener">vk.ru/blackgunsorbibol</a></li>
+      <li><b>Telegram:</b> <a href="https://t.me/blackgunsshop" target="_blank" rel="noopener">@blackgunsshop</a> — новинки, обзоры, тюнинг, розыгрыши</li>
+    </ul>
+  </div>
+
+  <div class="shop">
+    <h3>Ver-Team</h3>
+    <p class="desc">Магазин орбибольного снаряжения: приводы, защитная экипировка, патроны и аксессуары. Онлайн-заказ с доставкой по России.</p>
+    <ul>
+      <li><b>Сайт:</b> <a href="https://ver-team.ru" target="_blank" rel="noopener">ver-team.ru</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:var(--accent)">Гидробольный клуб «Патриот»</b><br>
+      Полигон «Патриот», Домодедово · Егорьевск
+    </div>
+    <div>
+      <a href="tel:+79154978242">+7 (915) 497-82-42</a><br>
+      <a href="https://vk.ru/clubgidrobolegk" target="_blank" rel="noopener">vk.ru/clubgidrobolegk</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+
+burger.onclick = () => menu.classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+
+window.addEventListener('scroll', () => {
+  if (menu.classList.contains('open')) menu.classList.remove('open');
+}, { passive: true });
+
+document.addEventListener('click', (e) => {
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+</script>
+</body>
+</html>
