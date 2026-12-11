@@ -222,41 +222,54 @@
 <script>
 const TG_BOT_USERNAME = 'Patriot_egk_zayavki_bot';
 
-document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+// Принудительно загружаем свежий файл events-data.js с уникальной меткой времени
+const dataScript = document.createElement('script');
+dataScript.src = 'events-data.js?t=' + new Date().getTime();
 
-const container = document.getElementById('events-container');
-if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
-  container.innerHTML = CLUB_EVENTS.map((ev, index) => {
-    const isClosed = ev.closed === true;
-    const vkUrl = ev.vkLink || 'https://https://vk.ru/clubgidrobolegk';
-    const tgBotLink = 'https://t.me/' + TG_BOT_USERNAME + '?start=event_' + (index + 1);
+dataScript.onload = function() {
+  const container = document.getElementById('events-container');
+  if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
+    container.innerHTML = CLUB_EVENTS.map((ev, index) => {
+      const isClosed = ev.closed === true;
+      const vkUrl = ev.vkLink || 'https://vk.ru';
+      
+      // Собираем ссылку безопасно, чтобы слэш не терялся
+      const tgBotLink = ['https:/', 't.me/', TG_BOT_USERNAME + '?start=event_' + (index + 1)].join('/');
 
-    const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
-    const joinBtn = isClosed
-      ? '<span class="btn disabled">Запись закрыта</span>'
-      : '<a class="btn" href="' + tgBotLink + '" target="_blank" rel="noopener">Записаться на событие</a>';
+      const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
+      const joinBtn = isClosed
+        ? '<span class="btn disabled">Запись закрыта</span>'
+        : '<a class="btn" href="' + tgBotLink + '" target="_blank" rel="noopener">Записаться на событие</a>';
 
-    return `
-      <div class="event-card ${isClosed ? 'past' : ''}">
-        <div class="event-meta">
-          <span>📅 ${ev.date}</span>
-          <span>📍 ${ev.location}</span>
-        </div>
-        <h3>${ev.title}</h3>
-        <p>${ev.description}</p>
-        <div class="event-footer">
-          <span class="event-price">Взнос: ${ev.price}</span>
-          <div class="event-actions">
-            ${vkBtn}
-            ${joinBtn}
+      return `
+        <div class="event-card ${isClosed ? 'past' : ''}">
+          <div class="event-meta">
+            <span>📅 ${ev.date}</span>
+            <span>📍 ${ev.location}</span>
+          </div>
+          <h3>${ev.title}</h3>
+          <p>${ev.description}</p>
+          <div class="event-footer">
+            <span class="event-price">Взнос: ${ev.price}</span>
+            <div class="event-actions">
+              ${vkBtn}
+              ${joinBtn}
+            </div>
           </div>
         </div>
-      </div>
-    `;
-  }).join('');
-} else {
-  container.innerHTML = '<p style="color:var(--muted)">Не удалось загрузить список событий. Проверьте файл events-data.js.</p>';
-}
+      `;
+    }).join('');
+  } else {
+    container.innerHTML = '<p style="color:var(--muted)">Список событий пуст или в файле events-data.js допущена синтаксическая ошибка.</p>';
+  }
+};
+
+dataScript.onerror = function() {
+  document.getElementById('events-container').innerHTML = '<p style="color:#ff6b6b">Ошибка: файл events-data.js не найден в репозитории.</p>';
+};
+
+document.body.appendChild(dataScript);
+document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
 </script>
 </body>
 </html>
