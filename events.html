@@ -229,7 +229,7 @@ if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
   container.innerHTML = CLUB_EVENTS.map((ev, index) => {
     const isClosed = ev.closed === true;
     const vkUrl = ev.vkLink || 'https://vk.ru';
-    const tgBotLink = 'https://t.me' + TG_BOT_USERNAME + '?start=event_' + (index + 1);
+    const tgBotLink = 'https://t.me/' + TG_BOT_USERNAME + '?start=event_' + (index + 1);
 
     const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
     const joinBtn = isClosed
