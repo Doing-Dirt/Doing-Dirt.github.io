@@ -218,6 +218,7 @@
 <script>
   document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>');
 </script>
+<script src="events-data.js?v=2"></script>
 <script>
 const TG_BOT_USERNAME = 'Patriot_egk_zayavki_bot';
 
@@ -228,12 +229,12 @@ if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
   container.innerHTML = CLUB_EVENTS.map((ev, index) => {
     const isClosed = ev.closed === true;
     const vkUrl = ev.vkLink || 'https://vk.ru';
-    const tgBotLink = `https://t.me{TG_BOT_USERNAME}?start=event_${index + 1}`;
+    const tgBotLink = 'https://t.me' + TG_BOT_USERNAME + '?start=event_' + (index + 1);
 
-    const vkBtn = `<a class="btn ghost" href="${vkUrl}" target="_blank" rel="noopener">Посмотреть событие</a>`;
+    const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
     const joinBtn = isClosed
-      ? `<span class="btn disabled">Запись закрыта</span>`
-      : `<a class="btn" href="${tgBotLink}" target="_blank" rel="noopener">Записаться на событие</a>`;
+      ? '<span class="btn disabled">Запись закрыта</span>'
+      : '<a class="btn" href="' + tgBotLink + '" target="_blank" rel="noopener">Записаться на событие</a>';
 
     return `
       <div class="event-card ${isClosed ? 'past' : ''}">
@@ -254,7 +255,7 @@ if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
     `;
   }).join('');
 } else {
-  container.innerHTML = '<p style="color:var(--muted)">Пока нет запланированных открытых событий. Следите за обновлениями в группе ВК!</p>';
+  container.innerHTML = '<p style="color:var(--muted)">Не удалось загрузить список событий. Проверьте файл events-data.js.</p>';
 }
 </script>
 </body>
