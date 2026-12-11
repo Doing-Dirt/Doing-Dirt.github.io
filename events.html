@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>События и расписание — Гидробольный клуб «Патриот»</title>
+<link rel="icon" href="logo.png" type="image/png">
 <style>
   :root{
     --bg:#0d0f0a;
@@ -37,8 +38,11 @@
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
   }
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
-  .logo span{color:var(--text)}
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  }
+  .logo img{height:42px;width:auto;display:block;object-fit:contain;font-size:12px}
   nav.links{display:flex;gap:24px}
   nav.links a{color:var(--text);text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
   nav.links a:hover, nav.links a.active{color:var(--accent)}
@@ -52,13 +56,26 @@
     background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
     border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px;
   }
+  .event-img{
+    width:100%;max-height:360px;object-fit:cover;border-radius:8px;
+    border:1px solid var(--line);margin-bottom:6px;display:block;
+  }
   .event-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   .event-card h3{font-size:22px;text-transform:uppercase}
   .event-card p{color:var(--muted);font-size:15px}
   .event-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
   .event-price{font-weight:700;color:var(--text);font-size:15px}
+  
+  /* кнопки */
+  .event-actions{display:flex;gap:10px;flex-wrap:wrap}
   .btn{padding:11px 22px;border-radius:8px;font-weight:700;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.04em;background:var(--accent);color:#0d0f0a;display:inline-block}
   .btn:hover{background:#b8d94f}
+  .btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  .btn.ghost:hover{background:rgba(163, 201, 58, 0.12)}
+
+  /* прошедшие события */
+  .event-card.past{opacity:0.72;border-left-color:var(--muted)}
+  .btn.disabled{background:var(--panel2);color:var(--muted);border:1px solid var(--line);pointer-events:none;cursor:default}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:40px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -71,106 +88,23 @@
     nav.links.open{display:flex}
     .burger{display:block}
   }
-  /* Улучшенная адаптация под смартфоны */
-@media(max-width: 600px) {
-  .wrap { padding: 0 16px; }
-  
-  /* Компактная шапка для узких экранов */
-  .nav { height: 58px; gap: 8px; }
-  .logo { font-size: 16px; letter-spacing: .03em; }
-  .phone-btn { padding: 7px 10px; font-size: 12px; }
-  .burger { padding: 4px 10px; font-size: 20px; }
-  nav.links { top: 58px; }
-
-  /* Заголовки и отступы */
-  h2 { font-size: 24px; }
-  .hero { padding: 48px 0 36px; }
-  .hero h1 { font-size: 30px; }
-  .hero p { font-size: 16px; }
-  
-  /* Кнопки на всю ширину экрана для удобного нажатия пальцем */
-  .btn-row { flex-direction: column; }
-  .btn { width: 100%; text-align: center; padding: 14px 20px; }
-
-  /* Статистика в 3 компактные колонки или сетку */
-  .hero-stats { gap: 20px; margin-top: 32px; justify-content: space-between; }
-  .stat b { font-size: 24px; }
-  .stat span { font-size: 11px; }
-
-  /* Карточки и бейдж партнёра */
-  .card, .shop, .event-card { padding: 20px; }
-  .badge { position: static; display: inline-block; margin-bottom: 10px; }
-
-  /* Адаптация таблицы цен (превращаем строки в аккуратные карточки) */
-  table, thead, tbody, th, td, tr { display: block; }
-  table { background: transparent; }
-  tr:first-child { display: none; } /* скрываем шапку таблицы */
-  tr {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+  @media(max-width:600px){
+    .wrap{padding:0 16px}
+    .nav{height:58px;gap:8px}
+    .logo img{height:34px}
+    .phone-btn{padding:7px 10px;font-size:12px}
+    .burger{padding:4px 10px;font-size:20px}
+    nav.links{top:58px}
+    .event-card{padding:20px}
+    .event-img{max-height:220px}
+    .event-card h3{font-size:18px}
+    .event-footer{flex-direction:column;align-items:stretch}
+    .event-actions{flex-direction:column;width:100%}
+    .event-actions .btn{width:100%;text-align:center}
   }
-  td { border: none; padding: 4px 0; font-size: 14px; }
-  td:first-child { font-weight: 700; font-size: 16px; color: var(--text); }
-  td.price { font-size: 16px; margin-top: 6px; }
-
-  /* Карточки событий на странице events.html */
-  .event-card h3 { font-size: 18px; }
-  .event-footer { flex-direction: column; align-items: stretch; }
-}
-
-/* Для самых узких экранов (iPhone SE, старые Android) */
-@media(max-width: 380px) {
-  .logo { font-size: 14px; }
-  .phone-btn { font-size: 11px; padding: 6px 8px; }
-}
-    /* Блок с двумя кнопками в карточке события */
-  .event-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn.ghost {
-    background: transparent;
-    border: 1px solid var(--accent);
-    color: var(--accent);
+  @media(max-width:380px){
+    .phone-btn{font-size:11px;padding:6px 8px}
   }
-  .btn.ghost:hover { background: rgba(163, 201, 58, 0.12); }
-
-  /* Стили для прошедших событий */
-  .event-card.past { opacity: 0.72; border-left-color: var(--muted); }
-  .btn.disabled {
-    background: var(--panel2);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    pointer-events: none;
-    cursor: default;
-  }
-
-  /* Адаптация двух кнопок для телефонов */
-  @media(max-width: 600px) {
-    .event-actions { flex-direction: column; width: 100%; }
-    .event-actions .btn { width: 100%; text-align: center; }
-  }
-  /* Настройка графического логотипа в шапке */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.logo img {
-  height: 42px; /* Высота логотипа на компьютере */
-  width: auto;
-  display: block;
-  object-fit: contain;
-}
-.logo span b {
-  color: var(--text);
-}
-
-@media(max-width: 600px) {
-  .logo img {
-    height: 34px; /* Чуть компактнее для экрана телефона */
-  }
-}
 </style>
 </head>
 <body>
@@ -178,8 +112,8 @@
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html">
-  <img src="logo.png" alt="Гидробольный клуб Патриот">
-</a>
+      <img src="logo.png" alt="Гидробольный клуб Патриот">
+    </a>
     <nav class="links" id="menu">
       <a href="index.html#about">Об игре</a>
       <a href="index.html#formats">Форматы</a>
@@ -199,7 +133,6 @@
 <section class="sec wrap">
   <h1>События клуба</h1>
   <p class="lead">Актуальное расписание открытых игр, больших сценарных битв и турниров. Запись открывается заранее — количество арендных комплектов ограничено.</p>
-  
   <div class="events-list" id="events-container"></div>
 </section>
 
@@ -211,38 +144,88 @@
     </div>
     <div>
       <a href="tel:+79154978242" style="color:var(--accent);text-decoration:none">+7 (915) 497-82-42</a><br>
-      <a href="https://vk.ru" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">vk.ru/clubgidrobolegk</a>
+      <a href="https://vk.ru/clubgidrobolegk" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">vk.ru/clubgidrobolegk</a>
     </div>
   </div>
 </footer>
-<script>
-  document.write('<script src="events-data.js?v=' + Date.now() + '"><\/script>');
-</script>
-<script src="events-data.js?v=2"></script>
+
 <script>
 const TG_BOT_USERNAME = 'Patriot_egk_zayavki_bot';
 
-// Принудительно загружаем свежий файл events-data.js с уникальной меткой времени
+// Управление мобильным меню
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+
+burger.onclick = () => menu.classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+
+window.addEventListener('scroll', () => {
+  if (menu.classList.contains('open')) {
+    menu.classList.remove('open');
+  }
+}, { passive: true });
+
+document.addEventListener('click', (e) => {
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+// Загрузка, сортировка и вывод событий
 const dataScript = document.createElement('script');
 dataScript.src = 'events-data.js?t=' + new Date().getTime();
 
 dataScript.onload = function() {
   const container = document.getElementById('events-container');
+  const now = new Date();
+
   if (typeof CLUB_EVENTS !== 'undefined' && CLUB_EVENTS.length > 0) {
-    container.innerHTML = CLUB_EVENTS.map((ev, index) => {
-      const isClosed = ev.closed === true;
-      const vkUrl = ev.vkLink || 'https://vk.ru';
-      
-      // Собираем ссылку безопасно, чтобы слэш не терялся
-      const tgBotLink = ['https:/', 't.me', TG_BOT_USERNAME + '?start=event_' + (index + 1)].join('/');
+    const preparedEvents = CLUB_EVENTS.map((ev) => {
+      let isClosed = ev.closed === true;
+      let timestamp = null;
+
+      if (ev.deadline) {
+        const deadlineDate = new Date(ev.deadline + '+03:00');
+        if (!isNaN(deadlineDate)) {
+          timestamp = deadlineDate.getTime();
+          if (now >= deadlineDate) {
+            isClosed = true;
+          }
+        }
+      }
+      return { ...ev, isClosed, timestamp };
+    });
+
+    preparedEvents.sort((a, b) => {
+      if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
+      if (!a.isClosed) {
+        if (a.timestamp && b.timestamp) return a.timestamp - b.timestamp;
+        if (a.timestamp) return -1;
+        if (b.timestamp) return 1;
+        return 0;
+      }
+      if (a.timestamp && b.timestamp) return b.timestamp - a.timestamp;
+      if (a.timestamp) return -1;
+      if (b.timestamp) return 1;
+      return 0;
+    });
+
+    container.innerHTML = preparedEvents.map((ev) => {
+      const vkUrl = ev.vkLink || 'https://vk.ru/clubgidrobolegk';
+      const tgBotLink = ['https:/', 't.me', TG_BOT_USERNAME].join('/');
+
+      const imgHtml = ev.image
+        ? '<img class="event-img" src="' + ev.image + '" alt="' + ev.title + '">'
+        : '';
 
       const vkBtn = '<a class="btn ghost" href="' + vkUrl + '" target="_blank" rel="noopener">Посмотреть событие</a>';
-      const joinBtn = isClosed
+      const joinBtn = ev.isClosed
         ? '<span class="btn disabled">Запись закрыта</span>'
         : '<a class="btn" href="' + tgBotLink + '" target="_blank" rel="noopener">Записаться на событие</a>';
 
       return `
-        <div class="event-card ${isClosed ? 'past' : ''}">
+        <div class="event-card ${ev.isClosed ? 'past' : ''}">
+          ${imgHtml}
           <div class="event-meta">
             <span>📅 ${ev.date}</span>
             <span>📍 ${ev.location}</span>
@@ -269,7 +252,6 @@ dataScript.onerror = function() {
 };
 
 document.body.appendChild(dataScript);
-document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
 </script>
 </body>
 </html>
