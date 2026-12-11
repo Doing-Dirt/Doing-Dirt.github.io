@@ -150,6 +150,27 @@
     .event-actions { flex-direction: column; width: 100%; }
     .event-actions .btn { width: 100%; text-align: center; }
   }
+  /* Настройка графического логотипа в шапке */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo img {
+  height: 42px; /* Высота логотипа на компьютере */
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.logo span b {
+  color: var(--text);
+}
+
+@media(max-width: 600px) {
+  .logo img {
+    height: 34px; /* Чуть компактнее для экрана телефона */
+  }
+}
 </style>
 </head>
 <body>
