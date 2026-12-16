@@ -28,76 +28,93 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
   h1,h2,h3{font-family:'Arial Black','Segoe UI',sans-serif;letter-spacing:.02em}
   h1{font-size:clamp(28px,5vw,44px);text-transform:uppercase;margin-bottom:10px}
-  h2{font-size:clamp(24px,4vw,32px);text-transform:uppercase;margin-bottom:10px;margin-top:48px}
-  h1::before, h2::before{content:"// ";color:var(--accent)}
+  h1::before{content:"// ";color:var(--accent)}
+  h2{font-size:28px;margin-bottom:10px;text-transform:uppercase}
+  h2::before{content:"// ";color:var(--accent)}
   .sec{padding:56px 0}
-  .lead{color:var(--muted);max-width:720px;margin-bottom:32px}
+  .lead{color:var(--muted);max-width:740px;margin-bottom:32px}
 
-  /* header */
+  /* Единая шапка для всех страниц */
   header{
     position:sticky;top:0;z-index:10;background:rgba(13,15,10,.92);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
   .logo{
     display:flex;align-items:center;gap:10px;
     font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+    flex-shrink:0;
   }
   .logo img{height:42px;width:auto;display:block;object-fit:contain;font-size:12px}
-  nav.links{display:flex;gap:24px}
-  nav.links a{color:var(--text);text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+  nav.links{display:flex;gap:18px;align-items:center}
+  nav.links a{
+    color:var(--text);text-decoration:none;font-size:13px;
+    text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;transition:color .15s;
+  }
   nav.links a:hover, nav.links a.active{color:var(--accent)}
-  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px}
-  .phone-btn{background:var(--accent);color:#0d0f0a;font-weight:700;padding:9px 18px;border-radius:6px;text-decoration:none;font-size:14px;white-space:nowrap}
+  .nav-cta{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .phone-btn{
+    background:var(--accent);color:#0d0f0a;font-weight:700;padding:8px 14px;
+    border-radius:6px;text-decoration:none;font-size:13px;white-space:nowrap;
+  }
   .phone-btn:hover{background:#b8d94f}
-  .nav-cta{display:flex;gap:10px;align-items:center}
-  .join-btn{border:1px solid var(--accent);color:var(--accent);font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+  .join-btn{
+    border:1px solid var(--accent);color:var(--accent);font-weight:700;padding:7px 12px;
+    border-radius:6px;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
+  }
   .join-btn:hover{background:rgba(163,201,58,.12)}
-
-  /* cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-bottom:24px}
-  .card{
-    background:var(--panel);border:1px solid var(--line);border-radius:12px;
-    padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  .burger{
+    display:none;background:none;border:1px solid var(--line);color:var(--text);
+    font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px;
   }
-  .card h3{font-size:20px;text-transform:uppercase;margin-bottom:8px;color:var(--text)}
-  .card .addr{font-size:13px;color:var(--accent);margin-bottom:10px;font-weight:600}
-  .card p{color:var(--muted);font-size:15px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  /* Polygons grid */
+  .poly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .poly-card{
+    background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  }
+  .poly-card h3{font-size:20px;text-transform:uppercase;margin-bottom:6px}
+  .poly-addr{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:10px}
+  .poly-card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
   .tag-pill{
-    font-size:12px;background:var(--panel2);border:1px solid var(--line);
-    color:var(--text);padding:4px 10px;border-radius:6px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    font-size:12px;padding:4px 10px;border-radius:6px;
   }
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .btn{
-    padding:11px 20px;border-radius:8px;font-weight:700;text-decoration:none;
-    text-transform:uppercase;font-size:13px;letter-spacing:.04em;display:inline-block;text-align:center;
-  }
-  .btn.primary{background:var(--accent);color:#0d0f0a}
-  .btn.primary:hover{background:#b8d94f}
-  .btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-  .btn.ghost:hover{background:rgba(163,201,58,.12)}
 
-  /* partners */
-  .partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  /* Partners grid */
+  .partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .partner-card{
     background:var(--panel);border:1px solid var(--line);border-radius:12px;
     padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
   }
-  .partner-card h3{font-size:19px;text-transform:uppercase;margin-bottom:6px;color:var(--text)}
-  .partner-card p{color:var(--muted);font-size:14px}
-  .partner-meta{font-size:13px;color:var(--text);margin-top:8px;line-height:1.5}
-  .partner-meta b{color:var(--accent)}
+  .partner-card h3{font-size:19px;text-transform:uppercase;margin-bottom:6px}
+  .partner-card p{color:var(--muted);font-size:14px;margin-bottom:10px}
+  .partner-meta{font-size:13px;color:var(--muted);line-height:1.7}
+  .partner-meta b{color:var(--text)}
   .partner-meta a{color:var(--accent);text-decoration:none}
   .partner-meta a:hover{text-decoration:underline}
+
+  .btn-row{display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .btn{
+    padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;
+    text-transform:uppercase;font-size:12px;letter-spacing:.04em;text-align:center;flex:1;
+    display:inline-block;
+  }
+  .btn.primary{background:var(--accent);color:#0d0f0a}
+  .btn.primary:hover{background:#b8d94f}
+  .btn.ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
+  .btn.ghost:hover{background:rgba(163,201,58,.12)}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:40px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
-  @media(max-width:860px){
+  /* Адаптация единой шапки */
+  @media(max-width:980px){
     nav.links{
       display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);
-      flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px;
     }
     nav.links.open{display:flex}
     .burger{display:block}
@@ -110,9 +127,9 @@
     .join-btn{display:none}
     .burger{padding:4px 10px;font-size:20px}
     nav.links{top:58px}
-    .grid,.partners-grid{grid-template-columns:1fr}
-    .card,.partner-card{padding:20px}
-    .btn{width:100%}
+    h2{font-size:24px}
+    .poly-grid,.partners-grid{grid-template-columns:1fr}
+    .poly-card,.partner-card{padding:20px}
   }
   @media(max-width:380px){
     .phone-btn{font-size:11px;padding:6px 8px}
@@ -127,12 +144,12 @@
       <img src="logo.png" alt="Гидробольный клуб Патриот">
     </a>
     <nav class="links" id="menu">
-  <a href="index.html">Главная</a>
-  <a href="events.html">События</a>
-  <a href="prices.html">Цены и правила</a>
-  <a href="gallery.html">Галерея</a>
-  <a href="club.html">Полигоны и магазины</a>
-</nav>
+      <a href="index.html">Главная</a>
+      <a href="events.html">События</a>
+      <a href="prices.html">Цены и правила</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="club.html" class="active">Полигоны и магазины</a>
+    </nav>
     <div class="nav-cta">
       <a class="phone-btn" href="tel:+79154978242">+7 (915) 497-82-42</a>
       <a class="join-btn" href="index.html#join">Записаться</a>
@@ -145,12 +162,13 @@
   <h1>Наши полигоны</h1>
   <p class="lead">Проводим игры на подготовленных открытых и крытых площадках в Московской области. Выберите удобную локацию и постройте маршрут в навигаторе.</p>
 
-  <div class="grid">
+  <div class="poly-grid">
+
     <!-- 1. Соболево -->
-    <div class="card">
+    <div class="poly-card">
       <div>
         <h3>Полигон «Соболево»</h3>
-        <div class="addr">📍 Орехово-Зуевский г.о., д. Соболево (55.528989, 38.736275)</div>
+        <div class="poly-addr">📍 Орехово-Зуевский г.о., д. Соболево (55.528989, 38.736275)</div>
         <p>Основная домашняя площадка клуба. Лесная и тактическая зоны с естественным рельефом, искусственными укрытиями и позициями для динамичных раундов.</p>
         <div class="tags">
           <span class="tag-pill">Плановые игры</span>
@@ -163,11 +181,11 @@
       </div>
     </div>
 
-    <!-- 2. Патриот (Домодедово / Горки Ленинские) -->
-    <div class="card">
+    <!-- 2. Патриот Домодедово -->
+    <div class="poly-card">
       <div>
         <h3>Полигон «Патриот» (Домодедово)</h3>
-        <div class="addr">📍 Ленинский г.о., пгт Горки Ленинские</div>
+        <div class="poly-addr">📍 Ленинский г.о., пгт Горки Ленинские</div>
         <p>Крупный полигон для масштабных сценарных битв (BATTLEFIELD, Штурм Колизея): развитая сеть окопов, траншей, укреплений и больших игровых секторов.</p>
         <div class="tags">
           <span class="tag-pill">Большие игры</span>
@@ -180,11 +198,11 @@
       </div>
     </div>
 
-    <!-- 3. МастерБластер (Космопорт, Егорьевск) -->
-    <div class="card">
+    <!-- 3. МастерБластер -->
+    <div class="poly-card">
       <div>
         <h3>Полигон «МастерБластер»</h3>
-        <div class="addr">📍 г. Егорьевск, ул. Владимирская, 12 (арена «Космопорт»)</div>
+        <div class="poly-addr">📍 г. Егорьевск, ул. Владимирская, 12 (арена «Космопорт»)</div>
         <p>Крытая игровая арена в Егорьевске для комфортных игр в любую погоду. Отлично подходит для детских праздников, дней рождения и динамичных матчей.</p>
         <div class="tags">
           <span class="tag-pill">Крытая арена</span>
@@ -197,11 +215,11 @@
       </div>
     </div>
 
-    <!-- 4. Натиск (Мытищи) -->
-    <div class="card">
+    <!-- 4. Натиск -->
+    <div class="poly-card">
       <div>
         <h3>Полигон «Натиск»</h3>
-        <div class="addr">📍 г. Мытищи, Олимпийский просп., вл13с1кА</div>
+        <div class="poly-addr">📍 г. Мытищи, Олимпийский просп., вл13с1кА</div>
         <p>Современный тактический центр с продуманной застройкой, комнатами, декорациями и комфортной зоной отдыха. Подходит для командных тренировок и турниров.</p>
         <div class="tags">
           <span class="tag-pill">Тактический центр</span>
@@ -214,11 +232,11 @@
       </div>
     </div>
 
-    <!-- 5. Iron City (Видное) -->
-    <div class="card">
+    <!-- 5. Iron City -->
+    <div class="poly-card">
       <div>
         <h3>CQB-полигон «Iron City»</h3>
-        <div class="addr">📍 г. Видное, Белокаменное ш., вл20А</div>
+        <div class="poly-addr">📍 г. Видное, Белокаменное ш., вл20А</div>
         <p>Закрытый отапливаемый полигон для динамичных CQB-игр и различных сценариев с множеством укрытий и обходных маршрутов.</p>
         <div class="tags">
           <span class="tag-pill">Небольшие расстояния</span>
@@ -231,11 +249,11 @@
       </div>
     </div>
 
-    <!-- 6. База отдыха Любляна -->
-    <div class="card">
+    <!-- 6. Любляна -->
+    <div class="poly-card">
       <div>
         <h3>Полигон «Любляна»</h3>
-        <div class="addr">📍 г.о. Егорьевск, д. Семёновская (база отдыха «Любляна»)</div>
+        <div class="poly-addr">📍 г.о. Егорьевск, д. Семёновская (база отдыха «Любляна»)</div>
         <p>Живописная площадка на территории базы отдыха: лесной массив и природный рельеф, где игру в гидробол можно совместить с отдыхом на природе и пикником.</p>
         <div class="tags">
           <span class="tag-pill">База отдыха</span>
@@ -247,25 +265,31 @@
         <a class="btn primary" href="https://yandex.ru/maps/org/lyublyana/123898895870?si=75c7hcy2ug9xvvyc3f2f8tunmr" target="_blank" rel="noopener">Как добраться (Яндекс Карты)</a>
       </div>
     </div>
-  </div>
 
+  </div>
+</section>
+
+<section class="sec wrap">
   <h2>Снаряжение и партнёры</h2>
   <p class="lead">Наши друзья, партнёрские площадки и проверенные магазины, где можно приобрести приводы, расходники, снаряжение и сувениры.</p>
 
   <div class="partners-grid">
+
     <!-- 1. Ver-Team -->
     <div class="partner-card">
       <div>
         <h3>Ver-Team</h3>
         <p>Магазин гель-бластеров и орбибольного снаряжения: автоматы, пистолеты, кастомные сборки, аккумуляторы, расходники и аксессуары с доставкой по России.</p>
-        <div class="partner-meta"><b>Телефон:</b> <a href="tel:+79827011818">+7 (982) 701-18-18</a></div>
+        <div class="partner-meta">
+          <b>Телефон:</b> <a href="tel:+79827011818">+7 (982) 701-18-18</a>
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://ver-team.ru" target="_blank" rel="noopener">Перейти на сайт</a>
       </div>
     </div>
 
-    <!-- 2. Black Guns (в едином стиле без выделения) -->
+    <!-- 2. Black Guns -->
     <div class="partner-card">
       <div>
         <h3>Black Guns</h3>
@@ -276,7 +300,7 @@
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn ghost" href="https://blackguns.store" target="_blank" rel="noopener">Перейти на сайт</a>
+        <a class="btn ghost" href="https://blackguns.tb.ru" target="_blank" rel="noopener">Перейти на сайт</a>
       </div>
     </div>
 
@@ -285,7 +309,9 @@
       <div>
         <h3>Центр активных игр «Натиск»</h3>
         <p>Тактический центр и полигон в Мытищах: проведение регулярных игр, турниров и мероприятий для детей и взрослых.</p>
-        <div class="partner-meta"><b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА</div>
+        <div class="partner-meta">
+          <b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://vk.ru/natiskclub" target="_blank" rel="noopener">Группа ВКонтакте</a>
@@ -297,7 +323,9 @@
       <div>
         <h3>Полигон «Патриот» (Домодедово)</h3>
         <p>Дружественный тактический полигон в Горках Ленинских: масштабные сценарные игры, лесные и укреплённые зоны.</p>
-        <div class="partner-meta"><b>Локация:</b> Ленинский г.о., пгт Горки Ленинские</div>
+        <div class="partner-meta">
+          <b>Локация:</b> Ленинский г.о., пгт Горки Ленинские
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://vk.ru/airsoft_pd" target="_blank" rel="noopener">Группа ВКонтакте</a>
@@ -309,19 +337,23 @@
       <div>
         <h3>Клуб «МастерБластер»</h3>
         <p>Гидробольный и игровой клуб в Егорьевске: активные игры, праздники и турниры на крытой арене «Космопорт».</p>
-        <div class="partner-meta"><b>Адрес:</b> г. Егорьевск, ул. Владимирская, 12</div>
+        <div class="partner-meta">
+          <b>Адрес:</b> г. Егорьевск, ул. Владимирская, 12
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://vk.ru/club237158482" target="_blank" rel="noopener">Группа ВКонтакте</a>
       </div>
     </div>
 
-    <!-- 6. Магазин особого назначения (МОН) -->
+    <!-- 6. Магазин Особого Назначения -->
     <div class="partner-card">
       <div>
         <h3>Магазин Особого Назначения (МОН)</h3>
         <p>Мерч, тактическая снаряга, аксессуары и расходники для активных игр, а также тематические книги и печатная продукция.</p>
-        <div class="partner-meta"><b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА, 6 этаж</div>
+        <div class="partner-meta">
+          <b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА, 6 этаж
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://t.me/merchandgear" target="_blank" rel="noopener">Канал в Telegram</a>
@@ -333,12 +365,15 @@
       <div>
         <h3>Арт-мастерская DWM-ArtZ</h3>
         <p>Дизайн-студия и авторская мастерская: тематические иллюстрации, принты, шевроны и сувенирная продукция для игроков.</p>
-        <div class="partner-meta"><b>ВКонтакте:</b> <a href="https://vk.com/dazbastadraw" target="_blank" rel="noopener">vk.com/dazbastadraw</a></div>
+        <div class="partner-meta">
+          <b>ВКонтакте:</b> <a href="https://vk.com/dazbastadraw" target="_blank" rel="noopener">vk.com/dazbastadraw</a>
+        </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" href="https://t.me/DWM_ArtZ" target="_blank" rel="noopener">Канал в Telegram</a>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -356,6 +391,7 @@
 </footer>
 
 <script>
+// Управление мобильным меню
 const menu = document.getElementById('menu');
 const burger = document.getElementById('burger');
 
