@@ -32,8 +32,7 @@
   .sec{padding:56px 0}
   .lead{color:var(--muted);max-width:740px;margin-bottom:28px}
 
-  /* header */
-    /* Единая шапка для всех страниц */
+  /* Единая шапка для всех страниц */
   header{
     position:sticky;top:0;z-index:10;background:rgba(13,15,10,.92);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
@@ -67,116 +66,75 @@
     font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px;
   }
 
-  /* Адаптация единой шапки */
-  @media(max-width:980px){
-    nav.links{
-      display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);
-      flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px;
-    }
-    nav.links.open{display:flex}
-    .burger{display:block}
-  }
-  @media(max-width:600px){
-    .nav{height:58px;gap:6px}
-    .logo img{height:34px}
-    .phone-btn{padding:7px 10px;font-size:12px}
-    .join-btn{display:none}
-    .burger{padding:4px 10px;font-size:20px}
-    nav.links{top:58px}
-  }
-  @media(max-width:380px){
-    .phone-btn{font-size:11px;padding:6px 8px}
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{
-    display:flex;align-items:center;gap:10px;
-    font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
-  }
-  .logo img{height:42px;width:auto;display:block;object-fit:contain;font-size:12px}
-  nav.links{display:flex;gap:20px}
-  nav.links a{color:var(--text);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-  nav.links a:hover, nav.links a.active{color:var(--accent)}
-  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px}
-  .phone-btn{background:var(--accent);color:#0d0f0a;font-weight:700;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;white-space:nowrap}
-  .phone-btn:hover{background:#b8d94f}
-  .nav-cta{display:flex;gap:10px;align-items:center}
-  .join-btn{border:1px solid var(--accent);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-  .join-btn:hover{background:rgba(163,201,58,.12)}
-
-  /* filter tabs */
-  .gal-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  /* Filter tabs */
+  .gal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
   .gal-tab{
     background:var(--panel);border:1px solid var(--line);color:var(--text);
-    padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:.15s;
+    padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:.15s;
   }
   .gal-tab:hover{border-color:var(--accent);color:var(--accent)}
   .gal-tab.active{background:var(--accent);color:#0d0f0a;border-color:var(--accent)}
 
-  /* gallery grid */
-  .gal-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:20px;
-  }
+  /* Gallery grid */
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .gal-item{
     background:var(--panel);border:1px solid var(--line);border-radius:12px;
-    overflow:hidden;cursor:pointer;transition:transform .2s, border-color .2s;
+    overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;
     display:flex;flex-direction:column;
   }
   .gal-item:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .gal-img-wrap{
-    position:relative;width:100%;aspect-ratio:16/10;background:var(--panel2);overflow:hidden;
+  .gal-thumb{
+    width:100%;height:230px;object-fit:cover;display:block;
+    background:var(--panel2);
   }
-  .gal-img-wrap img{
-    width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;
+  .gal-info{padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+  .gal-cat{
+    font-size:11px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--accent);
   }
-  .gal-item:hover .gal-img-wrap img{transform:scale(1.04)}
-  .gal-badge{
-    position:absolute;top:12px;left:12px;background:rgba(13,15,10,.85);
-    border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:6px;
-  }
-  .gal-caption{padding:14px 18px}
-  .gal-caption h3{font-size:16px;text-transform:uppercase;color:var(--text);margin-bottom:4px}
-  .gal-caption p{font-size:13px;color:var(--muted)}
+  .gal-info h3{font-size:16px;text-transform:uppercase;color:var(--text)}
+  .gal-info p{font-size:14px;color:var(--muted)}
 
-  /* lightbox */
+  /* Lightbox modal */
   .lightbox{
-    display:none;position:fixed;inset:0;z-index:100;background:rgba(10,12,8,.94);
-    backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;
+    display:none;position:fixed;inset:0;z-index:100;
+    background:rgba(8,10,7,.95);backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;padding:20px;
   }
   .lightbox.open{display:flex}
-  .lb-content{max-width:960px;width:100%;position:relative;text-align:center}
-  .lb-content img{
-    max-width:100%;max-height:78vh;border-radius:10px;border:1px solid var(--line);
-    box-shadow:0 12px 40px rgba(0,0,0,.6);object-fit:contain;
+  .lb-content{max-width:960px;width:100%;text-align:center;position:relative}
+  .lb-img{
+    max-width:100%;max-height:76vh;border-radius:10px;
+    border:1px solid var(--line);object-fit:contain;margin:0 auto;display:block;
   }
-  .lb-info{margin-top:14px;color:var(--text)}
-  .lb-info h3{font-size:18px;text-transform:uppercase;color:var(--accent)}
-  .lb-info p{font-size:14px;color:var(--muted);margin-top:4px}
+  .lb-caption{margin-top:14px}
+  .lb-caption h3{font-size:18px;text-transform:uppercase;color:var(--text);margin-bottom:4px}
+  .lb-caption p{font-size:14px;color:var(--muted)}
   .lb-close{
     position:fixed;top:18px;right:22px;background:var(--panel);border:1px solid var(--line);
-    color:var(--text);font-size:26px;width:44px;height:44px;border-radius:50%;
+    color:var(--text);font-size:26px;width:44px;height:44px;border-radius:8px;
     cursor:pointer;display:flex;align-items:center;justify-content:center;
   }
   .lb-close:hover{border-color:var(--accent);color:var(--accent)}
   .lb-nav{
     position:fixed;top:50%;transform:translateY(-50%);background:var(--panel);
-    border:1px solid var(--line);color:var(--text);font-size:24px;width:46px;height:46px;
-    border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);color:var(--text);font-size:24px;
+    width:46px;height:46px;border-radius:8px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
   }
   .lb-nav:hover{border-color:var(--accent);color:var(--accent)}
-  .lb-prev{left:18px}
-  .lb-next{right:18px}
+  .lb-prev{left:16px}
+  .lb-next{right:16px}
 
-  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:56px}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:40px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
-  @media(max-width:960px){
+  /* Адаптация единой шапки */
+  @media(max-width:980px){
     nav.links{
       display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);
-      flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px;
     }
     nav.links.open{display:flex}
     .burger{display:block}
@@ -190,11 +148,10 @@
     .burger{padding:4px 10px;font-size:20px}
     nav.links{top:58px}
     .gal-grid{grid-template-columns:1fr}
-    .gal-tabs{gap:6px}
-    .gal-tab{padding:8px 12px;font-size:12px;flex:1 1 auto;text-align:center}
+    .gal-thumb{height:210px}
     .lb-nav{width:38px;height:38px;font-size:20px}
-    .lb-prev{left:10px}
-    .lb-next{right:10px}
+    .lb-prev{left:8px}
+    .lb-next{right:8px}
   }
   @media(max-width:380px){
     .phone-btn{font-size:11px;padding:6px 8px}
@@ -212,7 +169,7 @@
       <a href="index.html">Главная</a>
       <a href="events.html">События</a>
       <a href="prices.html">Цены и правила</a>
-      <a href="gallery.html">Галерея</a>
+      <a href="gallery.html" class="active">Галерея</a>
       <a href="club.html">Полигоны и магазины</a>
     </nav>
     <div class="nav-cta">
@@ -225,7 +182,7 @@
 
 <section class="sec wrap">
   <h1>Галерея клуба</h1>
-  <p class="lead">Фотографии наших полигонов, тактических укрытий и живые кадры с прошедших игр. Нажмите на любое фото, чтобы открыть его во весь экран.</p>
+  <p class="lead">Живые кадры с наших сценарных битв, воскресных сборов и обзор игровых локаций на полигонах.</p>
 
   <div class="gal-tabs" id="gal-tabs">
     <button class="gal-tab active" data-filter="all">Все фото</button>
@@ -233,21 +190,21 @@
     <button class="gal-tab" data-filter="polygons">Полигоны</button>
   </div>
 
-  <div class="gal-grid" id="gal-grid"></div>
+  <div class="gal-grid" id="gallery-container"></div>
 </section>
 
 <!-- Полноэкранный просмотр -->
 <div class="lightbox" id="lightbox">
-  <button class="lb-close" id="lb-close" title="Закрыть">×</button>
-  <button class="lb-nav lb-prev" id="lb-prev" title="Предыдущее фото">‹</button>
+  <button class="lb-close" id="lb-close" aria-label="Закрыть">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Предыдущее фото">‹</button>
   <div class="lb-content">
-    <img id="lb-img" src="" alt="">
-    <div class="lb-info">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <div class="lb-caption">
       <h3 id="lb-title"></h3>
       <p id="lb-desc"></p>
     </div>
   </div>
-  <button class="lb-nav lb-next" id="lb-next" title="Следующее фото">›</button>
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Следующее фото">›</button>
 </div>
 
 <footer>
@@ -281,71 +238,65 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Загрузка данных галереи из gallery-data.js
+// Загрузка фотографий из gallery-data.js
+let allPhotos = [];
+let filteredPhotos = [];
+let currentIndex = 0;
+
 const galScript = document.createElement('script');
 galScript.src = 'gallery-data.js?t=' + new Date().getTime();
 
-let currentItems = [];
-let currentIndex = 0;
-
 galScript.onload = function() {
-  const grid = document.getElementById('gal-grid');
-  const tabs = document.querySelectorAll('.gal-tab');
-
-  if (typeof CLUB_GALLERY === 'undefined' || CLUB_GALLERY.length === 0) {
-    grid.innerHTML = '<p style="color:var(--muted)">Фотографии скоро появятся. Проверьте файл gallery-data.js.</p>';
-    return;
+  if (typeof CLUB_GALLERY !== 'undefined' && CLUB_GALLERY.length > 0) {
+    allPhotos = CLUB_GALLERY;
+    renderGallery('all');
+  } else {
+    document.getElementById('gallery-container').innerHTML = '<p style="color:var(--muted)">Фотографии скоро появятся. Добавьте их в файл gallery-data.js.</p>';
   }
-
-  function renderGallery(filter) {
-    currentItems = filter === 'all'
-      ? CLUB_GALLERY
-      : CLUB_GALLERY.filter(item => item.category === filter);
-
-    if (currentItems.length === 0) {
-      grid.innerHTML = '<p style="color:var(--muted)">В этой категории пока нет фотографий.</p>';
-      return;
-    }
-
-    grid.innerHTML = currentItems.map((item, idx) => {
-      const catLabel = item.category === 'polygons' ? 'Полигон' : 'Игра';
-      return `
-        <div class="gal-item" data-idx="${idx}">
-          <div class="gal-img-wrap">
-            <span class="gal-badge">${catLabel}</span>
-            <img src="${item.src}" alt="${item.title}" loading="lazy">
-          </div>
-          <div class="gal-caption">
-            <h3>${item.title}</h3>
-            <p>${item.description || ''}</p>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    document.querySelectorAll('.gal-item').forEach(card => {
-      card.addEventListener('click', () => {
-        openLightbox(parseInt(card.getAttribute('data-idx'), 10));
-      });
-    });
-  }
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      renderGallery(tab.getAttribute('data-filter'));
-    });
-  });
-
-  renderGallery('all');
 };
 
 galScript.onerror = function() {
-  document.getElementById('gal-grid').innerHTML = '<p style="color:#ff6b6b">Файл gallery-data.js не найден. Загрузите его в корень репозитория.</p>';
+  document.getElementById('gallery-container').innerHTML = '<p style="color:#ff6b6b">Ошибка: файл gallery-data.js не найден в репозитории.</p>';
 };
 
 document.body.appendChild(galScript);
+
+function renderGallery(filter) {
+  const container = document.getElementById('gallery-container');
+  filteredPhotos = filter === 'all'
+    ? allPhotos
+    : allPhotos.filter(item => item.category === filter);
+
+  if (filteredPhotos.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted)">В этой категории пока нет фотографий.</p>';
+    return;
+  }
+
+  container.innerHTML = filteredPhotos.map((item, idx) => {
+    const catLabel = item.category === 'polygons' ? 'Полигон' : 'Фото с игры';
+    return `
+      <div class="gal-item" onclick="openLightbox(${idx})">
+        <img class="gal-thumb" src="${item.src}" alt="${item.title}" loading="lazy">
+        <div class="gal-info">
+          <div>
+            <div class="gal-cat">${catLabel}</div>
+            <h3>${item.title}</h3>
+          </div>
+          ${item.description ? `<p>${item.description}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Фильтр по вкладкам
+document.querySelectorAll('.gal-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.gal-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderGallery(tab.getAttribute('data-filter'));
+  });
+});
 
 // Полноэкранный просмотр (Lightbox)
 const lightbox = document.getElementById('lightbox');
@@ -360,7 +311,7 @@ function openLightbox(index) {
 }
 
 function updateLightbox() {
-  const item = currentItems[currentIndex];
+  const item = filteredPhotos[currentIndex];
   if (!item) return;
   lbImg.src = item.src;
   lbImg.alt = item.title;
@@ -371,17 +322,19 @@ function updateLightbox() {
 document.getElementById('lb-close').onclick = () => lightbox.classList.remove('open');
 document.getElementById('lb-prev').onclick = (e) => {
   e.stopPropagation();
-  currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+  currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
   updateLightbox();
 };
 document.getElementById('lb-next').onclick = (e) => {
   e.stopPropagation();
-  currentIndex = (currentIndex + 1) % currentItems.length;
+  currentIndex = (currentIndex + 1) % filteredPhotos.length;
   updateLightbox();
 };
+
 lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) lightbox.classList.remove('open');
 });
+
 document.addEventListener('keydown', (e) => {
   if (!lightbox.classList.contains('open')) return;
   if (e.key === 'Escape') lightbox.classList.remove('open');
