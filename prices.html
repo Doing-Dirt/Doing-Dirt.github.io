@@ -26,119 +26,127 @@
     background-size:48px 48px;opacity:.14;
   }
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-  h1,h2,h3,h4{font-family:'Arial Black','Segoe UI',sans-serif;letter-spacing:.02em}
+  h1,h2,h3{font-family:'Arial Black','Segoe UI',sans-serif;letter-spacing:.02em}
   h1{font-size:clamp(28px,5vw,44px);text-transform:uppercase;margin-bottom:10px}
-  h2{font-size:clamp(24px,4vw,32px);text-transform:uppercase;margin-bottom:10px;margin-top:56px}
-  h1::before, h2::before{content:"// ";color:var(--accent)}
+  h1::before{content:"// ";color:var(--accent)}
+  h2{font-size:28px;margin-bottom:10px;text-transform:uppercase}
+  h2::before{content:"// ";color:var(--accent)}
   .sec{padding:56px 0}
   .lead{color:var(--muted);max-width:740px;margin-bottom:28px}
 
-  /* header */
+  /* Единая шапка для всех страниц */
   header{
     position:sticky;top:0;z-index:10;background:rgba(13,15,10,.92);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
   .logo{
     display:flex;align-items:center;gap:10px;
     font-weight:900;font-size:20px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+    flex-shrink:0;
   }
   .logo img{height:42px;width:auto;display:block;object-fit:contain;font-size:12px}
-  nav.links{display:flex;gap:24px}
-  nav.links a{color:var(--text);text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+  nav.links{display:flex;gap:18px;align-items:center}
+  nav.links a{
+    color:var(--text);text-decoration:none;font-size:13px;
+    text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;transition:color .15s;
+  }
   nav.links a:hover, nav.links a.active{color:var(--accent)}
-  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px}
-  .phone-btn{background:var(--accent);color:#0d0f0a;font-weight:700;padding:9px 18px;border-radius:6px;text-decoration:none;font-size:14px;white-space:nowrap}
+  .nav-cta{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .phone-btn{
+    background:var(--accent);color:#0d0f0a;font-weight:700;padding:8px 14px;
+    border-radius:6px;text-decoration:none;font-size:13px;white-space:nowrap;
+  }
   .phone-btn:hover{background:#b8d94f}
-  .nav-cta{display:flex;gap:10px;align-items:center}
-  .join-btn{border:1px solid var(--accent);color:var(--accent);font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+  .join-btn{
+    border:1px solid var(--accent);color:var(--accent);font-weight:700;padding:7px 12px;
+    border-radius:6px;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
+  }
   .join-btn:hover{background:rgba(163,201,58,.12)}
+  .burger{
+    display:none;background:none;border:1px solid var(--line);color:var(--text);
+    font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px;
+  }
 
-  /* polygon tabs */
-  .poly-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  /* Filter tabs */
+  .poly-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
   .poly-tab{
     background:var(--panel);border:1px solid var(--line);color:var(--text);
-    padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:.15s;
+    padding:9px 16px;border-radius:8px;font-size:13px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:.15s;
   }
   .poly-tab:hover{border-color:var(--accent);color:var(--accent)}
   .poly-tab.active{background:var(--accent);color:#0d0f0a;border-color:var(--accent)}
 
-  /* polygon price cards */
+  /* Polygon price cards */
   .poly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
   .poly-card{
     background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);
-    border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+    border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
   }
   .poly-card.hidden{display:none}
-  .poly-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px}
-  .poly-head h3{font-size:20px;text-transform:uppercase;color:var(--text)}
-  .poly-loc{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
-  .poly-group{margin-top:14px}
-  .poly-group:first-of-type{margin-top:0}
-  .poly-group-title{
-    font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-    color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:6px;
+  .poly-card h3{font-size:20px;text-transform:uppercase;margin-bottom:4px}
+  .poly-loc{font-size:13px;color:var(--muted);margin-bottom:14px}
+  
+  .price-group{margin-bottom:14px}
+  .price-group:last-child{margin-bottom:0}
+  .group-title{
+    font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--accent);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--line);
   }
   .sub-loc{
-    background:var(--panel2);border:1px solid var(--line);border-radius:8px;
-    padding:12px 14px;margin-top:10px;
+    background:var(--panel2);border-radius:8px;padding:12px 14px;margin-bottom:10px;
   }
-  .sub-loc-title{font-size:13px;font-weight:800;text-transform:uppercase;color:var(--text);margin-bottom:8px;letter-spacing:.04em}
-  .price-rows{list-style:none}
-  .price-rows li{
+  .sub-loc:last-child{margin-bottom:0}
+  .sub-loc-name{font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px}
+  
+  .price-list{list-style:none}
+  .price-list li{
     display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-    padding:6px 0;border-bottom:1px dashed rgba(44,51,34,.8);font-size:14px;
+    padding:5px 0;font-size:14px;color:var(--muted);border-bottom:1px dashed rgba(44,51,34,.7);
   }
-  .price-rows li:last-child{border-bottom:none;padding-bottom:0}
-  .p-name{color:var(--muted)}
-  .p-name small{display:block;font-size:12px;color:#7f876e}
-  .p-val{font-weight:800;color:var(--text);white-space:nowrap;font-size:15px}
-  .poly-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+  .price-list li:last-child{border-bottom:none}
+  .price-list li b{color:var(--text);font-weight:700;white-space:nowrap}
+  .price-list li small{display:block;font-size:12px;color:var(--muted)}
 
-  .btn{
-    padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;
-    text-transform:uppercase;font-size:13px;letter-spacing:.04em;display:inline-block;text-align:center;flex:1;
-  }
+  .poly-actions{display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .btn{padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;text-transform:uppercase;font-size:12px;letter-spacing:.04em;text-align:center;flex:1}
   .btn.primary{background:var(--accent);color:#0d0f0a}
   .btn.primary:hover{background:#b8d94f}
-  .btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  .btn.ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
   .btn.ghost:hover{background:rgba(163,201,58,.12)}
 
-  .note{font-size:14px;color:var(--muted);margin-top:20px;background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:10px}
-  .note b{color:var(--accent)}
+  .note{font-size:14px;color:var(--muted);margin-top:20px;background:var(--panel);padding:16px 20px;border-radius:10px;border-left:3px solid var(--accent)}
 
-  /* formats */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  /* Formats grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
   .card h3{font-size:18px;margin:10px 0 8px;text-transform:uppercase}
-  .card p{color:var(--muted);font-size:14px}
+  .card p{color:var(--muted);font-size:15px}
   .ico{font-size:28px}
 
-  /* rules */
-  .rules-list{list-style:none;display:grid;gap:12px}
-  .rules-list li{
-    background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
-    padding:14px 18px;border-radius:8px;color:var(--muted);font-size:15px;
-  }
-  .rules-list li b{color:var(--text)}
+  /* Rules */
+  .rules{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+  .rules li{margin:12px 0;color:var(--muted);padding-left:18px;position:relative}
+  .rules li::before{content:"▸";color:var(--accent);position:absolute;left:0;font-weight:700}
+  .rules li b{color:var(--text)}
 
-  /* faq */
-  .faq{display:grid;gap:12px}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
-  summary{font-weight:700;cursor:pointer;font-size:16px;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:900}
-  details[open] summary::after{content:"−"}
-  details p{margin-top:12px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+  /* FAQ */
+  .faq-list{display:grid;gap:12px}
+  details.faq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+  details.faq summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.faq summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:700}
+  details.faq[open] summary::after{content:"−"}
+  details.faq p{color:var(--muted);font-size:15px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:40px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
-  @media(max-width:860px){
+  /* Адаптация единой шапки */
+  @media(max-width:980px){
     nav.links{
       display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);
-      flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line);gap:14px;
     }
     nav.links.open{display:flex}
     .burger{display:block}
@@ -151,12 +159,11 @@
     .join-btn{display:none}
     .burger{padding:4px 10px;font-size:20px}
     nav.links{top:58px}
-    .poly-grid,.grid{grid-template-columns:1fr}
-    .poly-card,.card{padding:20px}
+    h2{font-size:24px}
+    .poly-grid{grid-template-columns:1fr}
+    .poly-card,.card,.rules{padding:20px}
     .poly-tabs{gap:6px}
     .poly-tab{padding:8px 12px;font-size:12px;flex:1 1 auto;text-align:center}
-    .poly-actions{flex-direction:column}
-    .btn{width:100%}
   }
   @media(max-width:380px){
     .phone-btn{font-size:11px;padding:6px 8px}
@@ -171,12 +178,12 @@
       <img src="logo.png" alt="Гидробольный клуб Патриот">
     </a>
     <nav class="links" id="menu">
-  <a href="index.html">Главная</a>
-  <a href="events.html">События</a>
-  <a href="prices.html">Цены и правила</a>
-  <a href="gallery.html">Галерея</a>
-  <a href="club.html">Полигоны и магазины</a>
-</nav>
+      <a href="index.html">Главная</a>
+      <a href="events.html">События</a>
+      <a href="prices.html" class="active">Цены и правила</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="club.html">Полигоны и магазины</a>
+    </nav>
     <div class="nav-cta">
       <a class="phone-btn" href="tel:+79154978242">+7 (915) 497-82-42</a>
       <a class="join-btn" href="index.html#join">Записаться</a>
@@ -189,7 +196,6 @@
   <h1>Прайс-лист по полигонам</h1>
   <p class="lead">Стоимость участия зависит от выбранной площадки, длительности и формата игры (открытый сбор или закрытая заказная игра для вашей компании). Выберите полигон для быстрого просмотра тарифов:</p>
 
-  <!-- Фильтр по полигонам -->
   <div class="poly-tabs" id="poly-tabs">
     <button class="poly-tab active" data-filter="all">Все полигоны</button>
     <button class="poly-tab" data-filter="sobolevo">Соболево</button>
@@ -200,36 +206,32 @@
     <button class="poly-tab" data-filter="lyublyana">Любляна</button>
   </div>
 
-  <div class="poly-grid" id="poly-grid">
+  <div class="poly-grid">
+
     <!-- 1. Соболево -->
     <div class="poly-card" data-poly="sobolevo">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>Полигон «Соболево»</h3>
-            <div class="poly-loc">📍 Орехово-Зуевский г.о., д. Соболево</div>
-          </div>
-        </div>
-
-        <div class="poly-group" style="margin-top:16px">
-          <div class="poly-group-title">Открытые игры</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">1 000 ₽</span></li>
-            <li><span class="p-name">С оружием в аренду</span><span class="p-val">2 000 ₽</span></li>
-            <li><span class="p-name">VIP-комплект</span><span class="p-val">3 000 ₽</span></li>
+        <h3>Полигон «Соболево»</h3>
+        <div class="poly-loc">📍 Орехово-Зуевский г.о., д. Соболево</div>
+        
+        <div class="price-group">
+          <div class="group-title">Открытые игры</div>
+          <ul class="price-list">
+            <li><span>Со своим оружием</span><b>1 000 ₽</b></li>
+            <li><span>С оружием в аренду</span><b>2 000 ₽</b></li>
+            <li><span>VIP-комплект</span><b>3 000 ₽</b></li>
           </ul>
         </div>
 
-        <div class="poly-group">
-          <div class="poly-group-title">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры</span><span class="p-val">2 000 ₽</span></li>
-            <li><span class="p-name">3 часа игры</span><span class="p-val">2 600 ₽</span></li>
-            <li><span class="p-name">4 часа игры</span><span class="p-val">3 200 ₽</span></li>
+        <div class="price-group">
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры</span><b>2 000 ₽</b></li>
+            <li><span>3 часа игры</span><b>2 600 ₽</b></li>
+            <li><span>4 часа игры</span><b>3 200 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
@@ -239,81 +241,71 @@
     <!-- 2. МастерБластер -->
     <div class="poly-card" data-poly="masterblaster">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>Полигон «МастерБластер»</h3>
-            <div class="poly-loc">📍 г. Егорьевск, арена «Космопорт»</div>
-          </div>
-        </div>
-
-        <div class="poly-group" style="margin-top:16px">
-          <div class="poly-group-title">Открытые игры (3 часа)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">1 600 ₽</span></li>
-            <li><span class="p-name">С оружием в аренду</span><span class="p-val">2 600 ₽</span></li>
-            <li><span class="p-name">VIP-комплект</span><span class="p-val">3 500 ₽</span></li>
+        <h3>Полигон «МастерБластер»</h3>
+        <div class="poly-loc">📍 г. Егорьевск, арена «Космопорт»</div>
+        
+        <div class="price-group">
+          <div class="group-title">Открытые игры (3 часа)</div>
+          <ul class="price-list">
+            <li><span>Со своим оружием</span><b>1 600 ₽</b></li>
+            <li><span>С оружием в аренду</span><b>2 600 ₽</b></li>
+            <li><span>VIP-комплект</span><b>3 500 ₽</b></li>
           </ul>
         </div>
 
-        <div class="poly-group">
-          <div class="poly-group-title">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа (пол-полигона)<small>минимум 10 человек</small></span><span class="p-val">1 600 ₽</span></li>
-            <li><span class="p-name">2 часа (полный полигон)<small>минимум 10 человек</small></span><span class="p-val">2 200 ₽</span></li>
-            <li><span class="p-name">3 часа (полный полигон)<small>минимум 10 человек</small></span><span class="p-val">2 900 ₽</span></li>
+        <div class="price-group">
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа (пол-полигона)<small>минимум 10 человек</small></span><b>1 600 ₽</b></li>
+            <li><span>2 часа (полный полигон)<small>минимум 10 человек</small></span><b>2 200 ₽</b></li>
+            <li><span>3 часа (полный полигон)<small>минимум 10 человек</small></span><b>2 900 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
       </div>
     </div>
 
-    <!-- 3. Патриот (Домодедово) -->
+    <!-- 3. Патриот Домодедово -->
     <div class="poly-card" data-poly="domodedovo">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>Полигон «Патриот» (Домодедово)</h3>
-            <div class="poly-loc">📍 пгт Горки Ленинские</div>
-          </div>
-        </div>
-
-        <div class="sub-loc" style="margin-top:14px">
-          <div class="sub-loc-title">🌲 Локация «Лес»</div>
-          <div class="poly-group-title" style="font-size:12px;margin-bottom:4px">Открытая игра</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">1 400 ₽</span></li>
-            <li><span class="p-name">Аренда</span><span class="p-val">2 700 ₽</span></li>
-            <li><span class="p-name">VIP</span><span class="p-val">3 800 ₽</span></li>
+        <h3>Полигон «Патриот» (Домодедово)</h3>
+        <div class="poly-loc">📍 пгт Горки Ленинские</div>
+        
+        <div class="sub-loc">
+          <div class="sub-loc-name">🌲 Локация «Лес»</div>
+          <div class="group-title">Открытая игра</div>
+          <ul class="price-list" style="margin-bottom:10px">
+            <li><span>Со своим оружием</span><b>1 400 ₽</b></li>
+            <li><span>Аренда</span><b>2 700 ₽</b></li>
+            <li><span>VIP</span><b>3 800 ₽</b></li>
           </ul>
-          <div class="poly-group-title" style="font-size:12px;margin-top:10px;margin-bottom:4px">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры</span><span class="p-val">1 900 ₽</span></li>
-            <li><span class="p-name">3 часа игры</span><span class="p-val">2 700 ₽</span></li>
-            <li><span class="p-name">4 часа игры</span><span class="p-val">3 300 ₽</span></li>
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры</span><b>1 900 ₽</b></li>
+            <li><span>3 часа игры</span><b>2 700 ₽</b></li>
+            <li><span>4 часа игры</span><b>3 300 ₽</b></li>
           </ul>
         </div>
 
         <div class="sub-loc">
-          <div class="sub-loc-title">🏙️ Локация «Город»</div>
-          <div class="poly-group-title" style="font-size:12px;margin-bottom:4px">Открытая игра</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">1 800 ₽</span></li>
-            <li><span class="p-name">Аренда</span><span class="p-val">2 900 ₽</span></li>
-            <li><span class="p-name">VIP</span><span class="p-val">3 900 ₽</span></li>
+          <div class="sub-loc-name">🏙️ Локация «Город»</div>
+          <div class="group-title">Открытая игра</div>
+          <ul class="price-list" style="margin-bottom:10px">
+            <li><span>Со своим оружием</span><b>1 800 ₽</b></li>
+            <li><span>Аренда</span><b>2 900 ₽</b></li>
+            <li><span>VIP</span><b>3 900 ₽</b></li>
           </ul>
-          <div class="poly-group-title" style="font-size:12px;margin-top:10px;margin-bottom:4px">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры</span><span class="p-val">2 100 ₽</span></li>
-            <li><span class="p-name">3 часа игры</span><span class="p-val">2 900 ₽</span></li>
-            <li><span class="p-name">4 часа игры</span><span class="p-val">3 500 ₽</span></li>
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры</span><b>2 100 ₽</b></li>
+            <li><span>3 часа игры</span><b>2 900 ₽</b></li>
+            <li><span>4 часа игры</span><b>3 500 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
@@ -323,31 +315,26 @@
     <!-- 4. Натиск -->
     <div class="poly-card" data-poly="natisk">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>Полигон «Натиск»</h3>
-            <div class="poly-loc">📍 г. Мытищи, Олимпийский просп.</div>
-          </div>
-        </div>
-
-        <div class="poly-group" style="margin-top:16px">
-          <div class="poly-group-title">Открытые игры (4 часа)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">2 500 ₽</span></li>
-            <li><span class="p-name">С арендой оружия</span><span class="p-val">3 500 ₽</span></li>
-            <li><span class="p-name">VIP-комплект</span><span class="p-val">4 500 ₽</span></li>
+        <h3>Полигон «Натиск»</h3>
+        <div class="poly-loc">📍 г. Мытищи, Олимпийский просп.</div>
+        
+        <div class="price-group">
+          <div class="group-title">Открытые игры (4 часа)</div>
+          <ul class="price-list">
+            <li><span>Со своим оружием</span><b>2 500 ₽</b></li>
+            <li><span>С арендой оружия</span><b>3 500 ₽</b></li>
+            <li><span>VIP-комплект</span><b>4 500 ₽</b></li>
           </ul>
         </div>
 
-        <div class="poly-group">
-          <div class="poly-group-title">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры</span><span class="p-val">2 800 ₽</span></li>
-            <li><span class="p-name">4 часа игры</span><span class="p-val">4 500 ₽</span></li>
+        <div class="price-group">
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры</span><b>2 800 ₽</b></li>
+            <li><span>4 часа игры</span><b>4 500 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
@@ -357,31 +344,26 @@
     <!-- 5. Iron City -->
     <div class="poly-card" data-poly="ironcity">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>CQB-полигон «Iron City»</h3>
-            <div class="poly-loc">📍 г. Видное, Белокаменное ш.</div>
-          </div>
-        </div>
-
-        <div class="poly-group" style="margin-top:16px">
-          <div class="poly-group-title">Открытые игры (3 часа)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">Со своим оружием</span><span class="p-val">2 600 ₽</span></li>
-            <li><span class="p-name">Аренда</span><span class="p-val">3 600 ₽</span></li>
-            <li><span class="p-name">VIP-комплект</span><span class="p-val">4 600 ₽</span></li>
+        <h3>CQB-полигон «Iron City»</h3>
+        <div class="poly-loc">📍 г. Видное, Белокаменное ш.</div>
+        
+        <div class="price-group">
+          <div class="group-title">Открытые игры (3 часа)</div>
+          <ul class="price-list">
+            <li><span>Со своим оружием</span><b>2 600 ₽</b></li>
+            <li><span>Аренда</span><b>3 600 ₽</b></li>
+            <li><span>VIP-комплект</span><b>4 600 ₽</b></li>
           </ul>
         </div>
 
-        <div class="poly-group">
-          <div class="poly-group-title">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры<small>минимум 14 человек</small></span><span class="p-val">3 000 ₽</span></li>
-            <li><span class="p-name">3 часа игры<small>минимум 14 человек</small></span><span class="p-val">4 500 ₽</span></li>
+        <div class="price-group">
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры<small>минимум 14 человек</small></span><b>3 000 ₽</b></li>
+            <li><span>3 часа игры<small>минимум 14 человек</small></span><b>4 500 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
@@ -391,32 +373,30 @@
     <!-- 6. Любляна -->
     <div class="poly-card" data-poly="lyublyana">
       <div>
-        <div class="poly-head">
-          <div>
-            <h3>Полигон «Любляна»</h3>
-            <div class="poly-loc">📍 г.о. Егорьевск, д. Семёновская</div>
-          </div>
-        </div>
-
-        <div class="poly-group" style="margin-top:16px">
-          <div class="poly-group-title">Заказные игры (с человека)</div>
-          <ul class="price-rows">
-            <li><span class="p-name">2 часа игры</span><span class="p-val">2 400 ₽</span></li>
-            <li><span class="p-name">3 часа игры</span><span class="p-val">2 900 ₽</span></li>
-            <li><span class="p-name">4 часа игры</span><span class="p-val">3 300 ₽</span></li>
+        <h3>Полигон «Любляна»</h3>
+        <div class="poly-loc">📍 г.о. Егорьевск, д. Семёновская</div>
+        
+        <div class="price-group">
+          <div class="group-title">Заказные игры (с человека)</div>
+          <ul class="price-list">
+            <li><span>2 часа игры</span><b>2 400 ₽</b></li>
+            <li><span>3 часа игры</span><b>2 900 ₽</b></li>
+            <li><span>4 часа игры</span><b>3 300 ₽</b></li>
           </ul>
         </div>
       </div>
-
       <div class="poly-actions">
         <a class="btn primary" href="index.html#join">Записаться</a>
         <a class="btn ghost" href="club.html">Маршрут</a>
       </div>
     </div>
+
   </div>
 
   <p class="note"><b>Дополнительное снаряжение:</b> аренда тактического шлема — <b>150 ₽</b>. Актуальный календарь ближайших открытых сборов доступен во вкладке <a href="events.html" style="color:var(--accent)">События</a>.</p>
+</section>
 
+<section class="sec wrap">
   <h2>Форматы мероприятий</h2>
   <p class="lead">Проводим как открытые сборы по расписанию, так и закрытые праздники под ключ.</p>
   <div class="grid">
@@ -425,32 +405,36 @@
     <div class="card"><div class="ico">💼</div><h3>Корпоративы</h3><p>Командный тимбилдинг на свежем воздухе или крытой арене: тактические задачи на сплочение, судейство и фотоотчёт.</p></div>
     <div class="card"><div class="ico">🚚</div><h3>Выездные игры</h3><p>Привезём оборудование и снаряжение на вашу территорию — дачу, лагерь или базу отдыха.</p></div>
   </div>
+</section>
 
+<section class="sec wrap">
   <h2>Правила безопасности</h2>
   <p class="lead">Соблюдение этих 5 правил делает игру комфортной и безопасной для всех участников.</p>
-  <ul class="rules-list">
+  <ul class="rules">
     <li><b>1. Маска обязательна.</b> Снимать защитную маску на игровой территории строго запрещено — даже «на секундочку» протереть.</li>
     <li><b>2. В упор не стреляем.</b> Минимальная дистанция выстрела соблюдается всеми игроками без исключения.</li>
     <li><b>3. Играем на честность.</b> Почувствовал попадание — поднял руку вверх и спокойно вышел в мертвяк.</li>
     <li><b>4. Предохранитель вне зоны.</b> Вне полигона привод всегда стоит на предохранителе, палец убран со спускового крючка.</li>
     <li><b>5. Слушаем инструктора.</b> Команды ведущего и судей на полигоне обязательны для выполнения всеми игроками.</li>
   </ul>
+</section>
 
+<section class="sec wrap">
   <h2>Частые вопросы</h2>
-  <div class="faq">
-    <details>
+  <div class="faq-list">
+    <details class="faq">
       <summary>Больно ли попадание гидрогелевым шариком?</summary>
       <p>Нет, шарики состоят на 99% из воды, весят доли грамма и при попадании просто рассыпаются. Ощущение похоже на лёгкий щелчок — в отличие от пейнтбола или страйкбола, здесь не остаётся синяков, поэтому смело играют дети с 9 лет.</p>
     </details>
-    <details>
+    <details class="faq">
       <summary>Что надеть на игру?</summary>
       <p>Удобную спортивную или походную одежду по погоде, которую не жалко испачкать при перебежках, и закрытую обувь с хорошим протектором (кроссовки или берцы). Шарики не оставляют жирных пятен — после высыхания воды следов не остаётся.</p>
     </details>
-    <details>
+    <details class="faq">
       <summary>Можно ли прийти одному без своей команды?</summary>
       <p>Конечно! На открытые плановые игры большинство участников записываются по одному или парами. Перед началом раундов инструктор делит всех на две равные по силам команды.</p>
     </details>
-    <details>
+    <details class="faq">
       <summary>Нужно ли уметь обращаться с приводом?</summary>
       <p>Опыт не требуется. Перед стартом инструктор проводит подробный брифинг, показывает, как пользоваться приводом, переключать режимы огня и соблюдать технику безопасности.</p>
     </details>
@@ -488,7 +472,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Фильтрация карточек прайс-листа по полигонам
+// Фильтр прайс-листа по полигонам
 const tabs = document.querySelectorAll('.poly-tab');
 const cards = document.querySelectorAll('.poly-card');
 
@@ -496,8 +480,8 @@ tabs.forEach(tab => {
   tab.addEventListener('click', () => {
     tabs.forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
-    const filter = tab.getAttribute('data-filter');
 
+    const filter = tab.getAttribute('data-filter');
     cards.forEach(card => {
       if (filter === 'all' || card.getAttribute('data-poly') === filter) {
         card.classList.remove('hidden');
