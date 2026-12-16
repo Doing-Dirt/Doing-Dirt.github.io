@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Полигоны и снаряжение — Гидробольный клуб «Патриот»</title>
+<title>Полигоны и партнёры — Гидробольный клуб «Патриот»</title>
 <link rel="icon" href="logo.png" type="image/png">
 <style>
   :root{
@@ -75,18 +75,21 @@
   }
   .btn.primary{background:var(--accent);color:#0d0f0a}
   .btn.primary:hover{background:#b8d94f}
+  .btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  .btn.ghost:hover{background:rgba(163,201,58,.12)}
 
-  /* shops */
-  .shop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:22px;position:relative}
-  .shop.partner{border-color:var(--accent)}
-  .badge{position:absolute;top:18px;right:18px;background:var(--accent);color:#0d0f0a;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
-  .shop h3{font-size:20px;text-transform:uppercase;margin-bottom:6px}
-  .shop .desc{color:var(--muted);font-size:15px;margin-bottom:14px}
-  .shop ul{list-style:none}
-  .shop li{margin:6px 0;font-size:15px}
-  .shop li b{color:var(--text)}
-  .shop a{color:var(--accent);text-decoration:none}
-  .shop a:hover{text-decoration:underline}
+  /* partners */
+  .partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .partner-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .partner-card h3{font-size:19px;text-transform:uppercase;margin-bottom:6px;color:var(--text)}
+  .partner-card p{color:var(--muted);font-size:14px}
+  .partner-meta{font-size:13px;color:var(--text);margin-top:8px}
+  .partner-meta b{color:var(--accent)}
+  .partner-meta a{color:var(--accent);text-decoration:none}
+  .partner-meta a:hover{text-decoration:underline}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:40px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -107,9 +110,8 @@
     .join-btn{display:none}
     .burger{padding:4px 10px;font-size:20px}
     nav.links{top:58px}
-    .grid{grid-template-columns:1fr}
-    .card,.shop{padding:20px}
-    .badge{position:static;display:inline-block;margin-bottom:10px}
+    .grid,.partners-grid{grid-template-columns:1fr}
+    .card,.partner-card{padding:20px}
     .btn{width:100%}
   }
   @media(max-width:380px){
@@ -247,26 +249,80 @@
   </div>
 
   <h2>Снаряжение и партнёры</h2>
-  <p class="lead">Если вы хотите приобрести собственный привод, аккумуляторы, защитную экипировку или расходники — рекомендуем проверенные магазины наших партнёров.</p>
+  <p class="lead">Наши друзья, партнёрские площадки и проверенные магазины, где можно приобрести приводы, расходники, снаряжение и сувениры.</p>
 
-  <div class="shop partner">
-    <span class="badge">Партнёр клуба</span>
-    <h3>Black Guns</h3>
-    <p class="desc">Магазин орбибольного оружия и снаряжения — один из первых в России, кто всерьёз занялся развитием гидробола. Партнёр и соорганизатор игр клуба «Патриот». Каждый привод перед отправкой отстреливают, включают и проверяют. Есть мастерская по тюнингу и ремонту, клуб и собственные мероприятия.</p>
-    <ul>
-      <li><b>Сайт:</b> <a href="https://blackguns.store" target="_blank" rel="noopener">blackguns.store</a> — привод, аксессуары, расходники; доставка по России</li>
-      <li><b>Телефон:</b> <a href="tel:+79254155212">+7 (925) 415-52-12</a></li>
-      <li><b>VK:</b> <a href="https://vk.ru/blackgunsorbibol" target="_blank" rel="noopener">vk.ru/blackgunsorbibol</a></li>
-      <li><b>Telegram:</b> <a href="https://t.me/blackgunsshop" target="_blank" rel="noopener">@blackgunsshop</a> — новинки, обзоры, тюнинг, розыгрыши</li>
-    </ul>
-  </div>
+  <div class="partners-grid">
+    <!-- 1. Ver-Team -->
+    <div class="partner-card">
+      <div>
+        <h3>Ver-Team</h3>
+        <p>Магазин гель-бластеров и орбибольного снаряжения: автоматы, пистолеты, кастомные сборки, аккумуляторы, расходники и аксессуары с доставкой по России.</p>
+        <div class="partner-meta"><b>Телефон:</b> <a href="tel:+79827011818">+7 (982) 701-18-18</a></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://ver-team.ru" target="_blank" rel="noopener">Перейти на сайт</a>
+      </div>
+    </div>
 
-  <div class="shop">
-    <h3>Ver-Team</h3>
-    <p class="desc">Магазин орбибольного снаряжения: приводы, защитная экипировка, патроны и аксессуары. Онлайн-заказ с доставкой по России.</p>
-    <ul>
-      <li><b>Сайт:</b> <a href="https://ver-team.ru" target="_blank" rel="noopener">ver-team.ru</a></li>
-    </ul>
+    <!-- 2. Натиск -->
+    <div class="partner-card">
+      <div>
+        <h3>Центр активных игр «Натиск»</h3>
+        <p>Тактический центр и полигон в Мытищах: проведение регулярных игр, турниров и мероприятий для детей и взрослых.</p>
+        <div class="partner-meta"><b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://vk.ru/natiskclub" target="_blank" rel="noopener">Группа ВКонтакте</a>
+      </div>
+    </div>
+
+    <!-- 3. Патриот Домодедово -->
+    <div class="partner-card">
+      <div>
+        <h3>Полигон «Патриот» (Домодедово)</h3>
+        <p>Дружественный тактический полигон в Горках Ленинских: масштабные сценарные игры, лесные и укреплённые зоны.</p>
+        <div class="partner-meta"><b>Локация:</b> Ленинский г.о., пгт Горки Ленинские</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://vk.ru/airsoft_pd" target="_blank" rel="noopener">Группа ВКонтакте</a>
+      </div>
+    </div>
+
+    <!-- 4. Клуб МастерБластер -->
+    <div class="partner-card">
+      <div>
+        <h3>Клуб «МастерБластер»</h3>
+        <p>Гидробольный и игровой клуб в Егорьевске: активные игры, праздники и турниры на крытой арене «Космопорт».</p>
+        <div class="partner-meta"><b>Адрес:</b> г. Егорьевск, ул. Владимирская, 12</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://vk.ru/club237158482" target="_blank" rel="noopener">Группа ВКонтакте</a>
+      </div>
+    </div>
+
+    <!-- 5. Магазин особого назначения (МОН) -->
+    <div class="partner-card">
+      <div>
+        <h3>Магазин Особого Назначения (МОН)</h3>
+        <p>Мерч, тактическая снаряга, аксессуары и расходники для активных игр, а также тематические книги и печатная продукция.</p>
+        <div class="partner-meta"><b>Адрес:</b> г. Мытищи, Олимпийский просп., вл13с1кА, 6 этаж</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://t.me/merchandgear" target="_blank" rel="noopener">Канал в Telegram</a>
+      </div>
+    </div>
+
+    <!-- 6. Арт-мастерская DWM-ArtZ -->
+    <div class="partner-card">
+      <div>
+        <h3>Арт-мастерская DWM-ArtZ</h3>
+        <p>Дизайн-студия и авторская мастерская: тематические иллюстрации, принты, шевроны и сувенирная продукция для игроков.</p>
+        <div class="partner-meta"><b>ВКонтакте:</b> <a href="https://vk.com/dazbastadraw" target="_blank" rel="noopener">vk.com/dazbastadraw</a></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="https://t.me/DWM_ArtZ" target="_blank" rel="noopener">Канал в Telegram</a>
+      </div>
+    </div>
   </div>
 </section>
 
