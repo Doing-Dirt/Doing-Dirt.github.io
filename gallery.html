@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
 <title>Галерея — Гидробольный клуб «Патриот»</title>
 <link rel="icon" href="logo.png" type="image/png">
 <style>
@@ -29,6 +30,8 @@
   h1,h2,h3{font-family:'Arial Black','Segoe UI',sans-serif;letter-spacing:.02em}
   h1{font-size:clamp(28px,5vw,44px);text-transform:uppercase;margin-bottom:10px}
   h1::before{content:"// ";color:var(--accent)}
+  h2{font-size:26px;text-transform:uppercase;margin-bottom:10px}
+  h2::before{content:"// ";color:var(--accent)}
   .sec{padding:56px 0}
   .lead{color:var(--muted);max-width:740px;margin-bottom:28px}
 
@@ -66,8 +69,26 @@
     font-size:22px;padding:4px 12px;cursor:pointer;border-radius:6px;
   }
 
+  /* VK Albums grid */
+  .albums-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:48px}
+  .album-card{
+    background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+    transition:transform .2s,border-color .2s;
+  }
+  .album-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .album-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .album-card h3{font-size:18px;text-transform:uppercase;margin:4px 0}
+  .album-card p{font-size:14px;color:var(--muted)}
+  .btn{
+    padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;
+    text-transform:uppercase;font-size:12px;letter-spacing:.04em;text-align:center;
+    display:inline-block;background:var(--accent);color:#0d0f0a;
+  }
+  .btn:hover{background:#b8d94f}
+
   /* Filter tabs */
-  .gal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .gal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
   .gal-tab{
     background:var(--panel);border:1px solid var(--line);color:var(--text);
     padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;
@@ -147,7 +168,7 @@
     .join-btn{display:none}
     .burger{padding:4px 10px;font-size:20px}
     nav.links{top:58px}
-    .gal-grid{grid-template-columns:1fr}
+    .albums-grid,.gal-grid{grid-template-columns:1fr}
     .gal-thumb{height:210px}
     .lb-nav{width:38px;height:38px;font-size:20px}
     .lb-prev{left:8px}
@@ -182,8 +203,68 @@
 
 <section class="sec wrap">
   <h1>Галерея клуба</h1>
-  <p class="lead">Живые кадры с наших сценарных битв, воскресных сборов и обзор игровых локаций на полигонах.</p>
+  <p class="lead">Фотоальбомы всех наших полигонов во ВКонтакте и подборка кадров со сценарных игр.</p>
 
+  <h2>Фотоальбомы полигонов (ВК)</h2>
+  <p class="lead">Нажмите на интересующую площадку, чтобы открыть полный фотоальбом с локациями, укрытиями и кадрами с игр во ВКонтакте.</p>
+
+  <div class="albums-grid">
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>Полигон «Патриот» (Домодедово)</h3>
+        <p>Лесная зона, окопы, укрепления и масштабные сценарные локации.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-218785093_314068751" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>Полигон «МастерБластер»</h3>
+        <p>Крытая игровая арена в Егорьевске, освещение и укрытия.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-225580797_311434153" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>Полигон «Натиск»</h3>
+        <p>Тактический центр в Мытищах: комнаты, декорации и зоны отдыха.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-222828237_299133059" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>Полигон «Любляна»</h3>
+        <p>Лесная площадка на территории базы отдыха в Егорьевском районе.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-225580797_310156275" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>Полигон «Соболево»</h3>
+        <p>Домашняя площадка клуба: рельеф, укрытия и тактические позиции.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-225580797_309850367" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+
+    <div class="album-card">
+      <div>
+        <div class="album-tag">📸 Альбом ВКонтакте</div>
+        <h3>CQB-полигон «Iron City»</h3>
+        <p>Крытый полигон в Видном для динамичных CQB-сценариев.</p>
+      </div>
+      <a class="btn" href="https://vk.ru/album-225580797_311204627" target="_blank" rel="noopener">Открыть фото в ВК →</a>
+    </div>
+  </div>
+
+  <h2>Избранные кадры</h2>
   <div class="gal-tabs" id="gal-tabs">
     <button class="gal-tab active" data-filter="all">Все фото</button>
     <button class="gal-tab" data-filter="games">Фото с игр</button>
@@ -251,12 +332,12 @@ galScript.onload = function() {
     allPhotos = CLUB_GALLERY;
     renderGallery('all');
   } else {
-    document.getElementById('gallery-container').innerHTML = '<p style="color:var(--muted)">Фотографии скоро появятся. Добавьте их в файл gallery-data.js.</p>';
+    document.getElementById('gallery-container').innerHTML = '<p style="color:var(--muted)">Избранные кадры скоро появятся. Вы можете добавить прямые ссылки на фото в файл gallery-data.js.</p>';
   }
 };
 
 galScript.onerror = function() {
-  document.getElementById('gallery-container').innerHTML = '<p style="color:#ff6b6b">Ошибка: файл gallery-data.js не найден в репозитории.</p>';
+  document.getElementById('gallery-container').innerHTML = '<p style="color:var(--muted)">Чтобы вывести отдельные кадры прямо на странице, загрузите файл gallery-data.js в репозиторий.</p>';
 };
 
 document.body.appendChild(galScript);
